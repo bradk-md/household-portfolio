@@ -4412,7 +4412,7 @@ function calc() {
   computeCryptoTotal();
    const grandTotal  = investTotal + DATA.capOne.balance + DATA.crypto;
 
-  const skipDiv = new Set(['GPool','VGIntl','BREQI1','WTSCER','Cash','SWVXX','FDRXX']);
+  const skipDiv = new Set(['GPool','VGIntl','BREQI1','WTSCER','Cash','SWVXX','FDRXX','SNSXX']);
   let p2Inc = 0, p3Inc = 0;
   h.forEach(pos => {
     if (skipDiv.has(pos.ticker)) return;
