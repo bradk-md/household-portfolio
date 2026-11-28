@@ -507,7 +507,7 @@ body {
       A self-directed three-pillar retirement strategy spanning 7 accounts and over 60 holdings. The three pillars are not separate accounts — they are virtual designations applied across our existing Schwab and Fidelity accounts, with each position permanently assigned to a pillar and managed accordingly.<br><br><strong>Pillar 1 — Income</strong> generates passive dividend income across 6 accounts — no principal sold, dividends redeployed until retirement.<br><strong>Pillar 2 — Growth</strong> is Brad's and Lisa's 401k accounts compounding untouched until RMDs begin in 2035.<br><strong>Pillar 3 — Health/LTC</strong> is a self-funded reserve held virtually inside the IRAs, fully replacing traditional LTC insurance and providing a dedicated pool for future healthcare and miscellaneous medical expenses.
     </p>
     
-    <div id="dateBlock" style="width: 100%; margin-top: 0.6rem; text-align: center; font-size: 0.72rem; color: var(--gray); font-family: 'DM Mono', monospace;">As of November 28, 2026 &nbsp;01:30 PM &nbsp;·&nbsp; Prices: Schwab &amp; Fidelity / Finnhub &nbsp;·&nbsp; Dividend rates: verified</div>
+    <div id="dateBlock" style="width: 100%; margin-top: 0.6rem; text-align: center; font-size: 0.72rem; color: var(--gray); font-family: 'DM Mono', monospace;">As of November 28, 2026 &nbsp;01:59 PM &nbsp;·&nbsp; Prices: Schwab &amp; Fidelity / Finnhub &nbsp;·&nbsp; Dividend rates: verified</div>
     
   </div>
   <!-- SUMMARY CARDS -->
@@ -3018,8 +3018,8 @@ body {
             <td><input type="number" step="0.01" value="1" onchange="DATA.holdings[77].price=parseFloat(this.value)||0"></td><td><input type="number" step="0.01" value="1" placeholder="0.00" onchange="DATA.holdings[77].costBasis=parseFloat(this.value)||0"></td>
             <td><input type="number" step="0.0001" value="0" onchange="setManualDiv(77,this.value)"></td>
             <td><select onchange="DATA.holdings[77].freq=this.value">
-              <option>M</option><option selected="">Q</option><option>SA</option><option>A</option><option>-</option>
-            </select><label title="Annual div = average of the last 4 payments × frequency (for payers whose amount varies every month)" style="display:block;font-size:0.68rem;white-space:nowrap;color:var(--gray);margin-top:2px;cursor:pointer"><input type="checkbox" onchange="setAvg4(77,this.checked)" style="width:auto;margin:0 3px 0 0;vertical-align:middle">Avg 4</label></td>
+              <option selected="">M</option><option>Q</option><option>SA</option><option>A</option><option>-</option>
+            </select><label title="Annual div = average of the last 4 payments × frequency (for payers whose amount varies every month)" style="display:block;font-size:0.68rem;white-space:nowrap;color:var(--gray);margin-top:2px;cursor:pointer"><input type="checkbox" checked="" onchange="setAvg4(77,this.checked)" style="width:auto;margin:0 3px 0 0;vertical-align:middle">Avg 4 (1)</label></td>
             <td><input value="⚠ AUTO-ADDED — review pillar/name/div/freq" onchange="DATA.holdings[77].notes=this.value"></td>
             <td style="text-align:center">
               <button onclick="deletePosition(77)" title="Delete SNSXX" style="background:none;border:1px solid #DDD;border-radius:4px;padding:2px 7px;cursor:pointer;font-size:0.8rem;color:#999;transition:all 0.15s" onmouseover="this.style.background='#FDECEA';this.style.color='#C0392B';this.style.borderColor='#C0392B'" onmouseout="this.style.background='none';this.style.color='#999';this.style.borderColor='#DDD'">🗑</button>
@@ -3327,7 +3327,7 @@ body {
     <button class="update-btn" onclick="applyUpdates()">↻ Apply Updates &amp; Recalculate</button>
     <button class="update-btn" style="background:var(--navy)" onclick="saveDashboard()">💾 Save Dashboard</button>
     <button class="update-btn" style="background:transparent;color:var(--navy);padding:8px 10px;font-size:0.85rem" onclick="updateGitHubToken()" title="Update GitHub token">⚙️</button>
-    <span class="update-msg" id="updateMsg" style="">✓ Dashboard updated — 1:30:49 PM</span>
+    <span class="update-msg" id="updateMsg" style="">✓ Dashboard updated — 1:59:54 PM</span>
   </div>
 </div>
 </div>
@@ -4364,8 +4364,12 @@ body {
       "price": 1,
       "costBasis": 1,
       "div": 0,
-      "freq": "Q",
-      "notes": "⚠ AUTO-ADDED — review pillar/name/div/freq"
+      "freq": "M",
+      "notes": "⚠ AUTO-ADDED — review pillar/name/div/freq",
+      "avg4": true,
+      "hist": [
+        0
+      ]
     }
   ]
 };/*DATA_END*/
