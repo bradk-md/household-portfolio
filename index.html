@@ -3249,6 +3249,7 @@ body {
     <div style="display:flex;gap:8px;margin-bottom:0.75rem;flex-wrap:wrap">
       <button class="update-btn" style="background:var(--blue);margin:0" onclick="refreshPrices()">📡 Refresh All Prices</button>
       <button class="update-btn" style="background:var(--purple);margin:0" onclick="refreshDividends()">💰 Refresh Dividends</button>
+      <button class="update-btn" style="background:var(--gold);margin:0" onclick="refreshCryptoOnly()" title="Update crypto prices only — stock prices, dividends and the as-of date are left untouched">₿ Refresh Crypto Only</button>
     </div>
     <span class="update-msg" id="priceMsg">✓ 57 updated · 6 manual · 1 not found</span>
     <div id="priceProgress" style="margin-top: 0.75rem; font-family: &quot;DM Mono&quot;, monospace; font-size: 0.75rem; color: var(--gray); line-height: 1.8; max-height: 140px; overflow-y: auto; background: var(--lgray); border-radius: 6px; padding: 8px 10px; display: block;"><span style="color:var(--gold)">◎ FDGRX — mutual fund ($52.69) · update manually at fund website</span><br><span style="color:var(--gold)">◎ MDXBX — mutual fund ($9.78) · update manually at fund website</span><br><span style="color:var(--gold)">◎ FDRXX — mutual fund ($1) · update manually at fund website</span><br><span style="color:var(--gold)">◎ SWVXX — mutual fund ($1) · update manually at fund website</span><br><span style="color:var(--gold)">◎ WTSCER — mutual fund ($339.11) · update manually at fund website</span><br><span style="color:var(--gold)">◎ BREQI1 — mutual fund ($1057.8) · update manually at fund website</span><br><span style="color:var(--teal)">✓ O — $60.51</span><br><span style="color:var(--teal)">✓ PTY — $10.6</span><br><span style="color:var(--teal)">✓ ET — $18.96</span><br><span style="color:var(--teal)">✓ ARCC — $19.11</span><br><span style="color:var(--teal)">✓ SPG — $235.27</span><br><span style="color:var(--teal)">✓ IRM — $104.36</span><br><span style="color:var(--teal)">✓ MAIN — $58.12</span><br><span style="color:var(--teal)">✓ OKE — $87.74</span><br><span style="color:var(--teal)">✓ DLR — $167.16</span><br><span style="color:var(--teal)">✓ LADR — $8.79</span><br><span style="color:var(--teal)">✓ STAG — $37.68</span><br><span style="color:var(--teal)">✓ IIPR — $47.73</span><br><span style="color:var(--teal)">✓ PBA — $49.57</span><br><span style="color:var(--teal)">✓ SPDW — $47.48</span><br><span style="color:var(--teal)">✓ SCHM — $34.69</span><br><span style="color:var(--teal)">✓ VUG — $80.73</span><br><span style="color:var(--teal)">✓ VTV — $223.8</span><br><span style="color:var(--teal)">✓ UTF — $25.32</span><br><span style="color:var(--teal)">✓ BME — $46.53</span><br><span style="color:var(--teal)">✓ SCHD — $35.67</span><br><span style="color:var(--teal)">✓ PDO — $11.44</span><br><span style="color:var(--teal)">✓ WPC — $66.97</span><br><span style="color:var(--teal)">✓ VICI — $25.12</span><br><span style="color:var(--teal)">✓ DFP — $18.8</span><br><span style="color:var(--teal)">✓ PLD — $126.95</span><br><span style="color:var(--teal)">✓ SCHZ — $22.49</span><br><span style="color:var(--teal)">✓ BLOK — $45.1</span><br><span style="color:var(--teal)">✓ DIS — $127.24</span><br><span style="color:var(--teal)">✓ NLOP — $7.09</span><br><span style="color:var(--teal)">✓ SCHA — $32.5</span><br><span style="color:var(--teal)">✓ SCHE — $33.32</span><br><span style="color:var(--teal)">✓ SCHC — $46.48</span><br><span style="color:var(--teal)">✓ PFFA — $17.38</span><br><span style="color:var(--teal)">✓ BIZD — $12.49</span><br><span style="color:var(--teal)">✓ GOF — $8.66</span><br><span style="color:var(--teal)">✓ THQ — $18.32</span><br><span style="color:var(--teal)">✓ AMLP — $49.27</span><br><span style="color:var(--teal)">✓ AGNC — $8.36</span><br><span style="color:var(--teal)">✓ BSTZ — $23.79</span><br><span style="color:var(--teal)">✓ JPC — $6.81</span><br><span style="color:var(--teal)">✓ JRI — $11.08</span><br><span style="color:var(--teal)">✓ ABR — $1.23</span><br><span style="color:var(--teal)">✓ JEPI — $56.73</span><br><span style="color:var(--teal)">✓ BTO — $36.79</span><br><span style="color:var(--teal)">✓ UTG — $31.73</span><br><span style="color:var(--teal)">✓ BCX — $10.92</span><br><span style="color:var(--teal)">✓ PDI — $14.18</span><br><span style="color:var(--teal)">✓ GHY — $10.59</span><br><span style="color:var(--teal)">✓ JEPQ — $53.95</span><br><span style="color:var(--teal)">✓ EPD — $36.28</span><br><span style="color:var(--teal)">✓ ORCL — $107.13</span><br><span style="color:var(--teal)">✓ TPL — $263.51</span><br><span style="color:var(--teal)">✓ SPCX — $133.59</span><br><span style="color:var(--teal)">✓ THW — $12.98</span><br><span style="color:var(--teal)">✓ WES — $41.04</span><br><span style="color:var(--teal)">✓ BAM — $53.56</span><br><span style="color:var(--teal)">✓ ANT — $91.88</span><br><span style="color:#B05020">✗ SNSXX — not found (check ticker symbol)</span><br><br>Fetching crypto prices… <span style="color:var(--teal)">✓ 6 crypto prices</span><br><strong style="color:var(--teal)">Done. 57 prices updated · 6 mutual funds need manual update · click Apply to recalculate.</strong></div>
@@ -5147,6 +5148,39 @@ function cryptoBreakdownHtml() {
   if (!names.length || sum <= 0) return "";
   const parts = names.map(n => `${n.replace(/\s*\(.*?\)/, "")} ${fmt(subs[n])}`).join(" &middot; ");
   return `<div class="sum-note" style="font-size:0.72rem;opacity:0.85">Crypto ${fmt(DATA.crypto)} &mdash; ${parts}</div>`;
+}
+
+// Crypto-only refresh: re-prices crypto from CoinGecko and recalculates the dashboard.
+// Leaves stock/fund prices, dividends and DATA.asOf exactly as they are (e.g. right after a statement upload).
+async function refreshCryptoOnly() {
+  const btn = event.target;
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '⏳ Fetching crypto...';
+  const msg  = document.getElementById('priceMsg');
+  const prog = document.getElementById('priceProgress');
+  prog.style.display = 'block';
+  prog.innerHTML = 'Fetching crypto prices only (stock prices unchanged)…';
+  msg.textContent = '';
+  const before = DATA.crypto || 0;
+  const got = await fetchCryptoPrices();
+  if (got > 0) {
+    computeCryptoTotal();
+    for (const sym of Object.keys(CRYPTO_ID_MAP)) {
+      if (DATA.cryptoPrices[sym]) prog.innerHTML += `<br><span style="color:var(--teal)">✓ ${sym} — $${DATA.cryptoPrices[sym].toLocaleString('en-US',{maximumFractionDigits:4})}</span>`;
+    }
+    const diff = (DATA.crypto || 0) - before;
+    renderDashboard();
+    renderDataEditor();
+    msg.textContent = `✓ ${got} crypto prices updated`;
+    prog.innerHTML += `<br><br><strong style="color:var(--teal)">Done. Crypto ${fmt(before)} → ${fmt(DATA.crypto)} (${diff>=0?'+':'−'}${fmt(Math.abs(diff))}). Dashboard recalculated — stock prices and as-of date untouched. Click Save Dashboard to keep it.</strong>`;
+  } else {
+    msg.textContent = '✗ Crypto prices unavailable';
+    prog.innerHTML += `<br><span style="color:#B05020">✗ CoinGecko didn't respond — crypto value kept at ${fmt(before)}. Try again in a minute.</span>`;
+  }
+  prog.scrollTop = prog.scrollHeight;
+  btn.disabled = false;
+  btn.textContent = label;
 }
 
 async function refreshPrices() {
