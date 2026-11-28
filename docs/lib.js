@@ -79,7 +79,7 @@ module.exports = { loadData, fmtMoney, fmtShares, fmtPct, grow, computeSummary, 
 
 // All-in income helper (P1 + real P2/P3 divs + CapOne)
 function computeAllInIncome(data) {
-  const skip = new Set(['GPool','VGIntl','BREQI1','WTSCER','Cash','SWVXX','FDRXX']);
+  const skip = new Set(['GPool','VGIntl','BREQI1','WTSCER','Cash','SWVXX','FDRXX','SNSXX']);
   let p2Inc = 0, p3Inc = 0;
   for (const pos of data.holdings) {
     if (skip.has(pos.ticker)) continue;
