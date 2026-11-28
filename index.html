@@ -507,7 +507,7 @@ body {
       A self-directed three-pillar retirement strategy spanning 7 accounts and over 60 holdings. The three pillars are not separate accounts — they are virtual designations applied across our existing Schwab and Fidelity accounts, with each position permanently assigned to a pillar and managed accordingly.<br><br><strong>Pillar 1 — Income</strong> generates passive dividend income across 6 accounts — no principal sold, dividends redeployed until retirement.<br><strong>Pillar 2 — Growth</strong> is Brad's and Lisa's 401k accounts compounding untouched until RMDs begin in 2035.<br><strong>Pillar 3 — Health/LTC</strong> is a self-funded reserve held virtually inside the IRAs, fully replacing traditional LTC insurance and providing a dedicated pool for future healthcare and miscellaneous medical expenses.
     </p>
     
-    <div id="dateBlock" style="width: 100%; margin-top: 0.6rem; text-align: center; font-size: 0.72rem; color: var(--gray); font-family: 'DM Mono', monospace;">As of November 28, 2026 &nbsp;07:58 AM &nbsp;·&nbsp; Prices: Schwab &amp; Fidelity / Finnhub &nbsp;·&nbsp; Dividend rates: verified</div>
+    <div id="dateBlock" style="width: 100%; margin-top: 0.6rem; text-align: center; font-size: 0.72rem; color: var(--gray); font-family: 'DM Mono', monospace;">As of November 28, 2026 &nbsp;01:23 PM &nbsp;·&nbsp; Prices: Schwab &amp; Fidelity / Finnhub &nbsp;·&nbsp; Dividend rates: verified</div>
     
   </div>
   <!-- SUMMARY CARDS -->
@@ -515,9 +515,9 @@ body {
     <div class="summary-grid-1" id="summaryRow1">
     <div class="sum-card navy" style="text-align:center">
       <div class="sum-label">Investment Portfolio</div>
-      <div class="sum-value">$1,999,133</div>
+      <div class="sum-value">$1,999,168</div>
       <div class="sum-note">incl. reserves &amp; crypto · Portfolio YOC 4.7%</div>
-      <div class="sum-note" style="font-size:0.72rem;opacity:0.85">Crypto $25,532 — iTrust Capital $24,330 · Crypto.com $1,202</div>
+      <div class="sum-note" style="font-size:0.72rem;opacity:0.85">Crypto $25,567 — iTrust Capital $24,366 · Crypto.com $1,202</div>
     </div></div>
     <div class="summary-grid-3" id="summaryRow2">
     <div class="sum-card teal">
@@ -1787,7 +1787,7 @@ body {
       <tr><td>As of date</td><td><input id="set_asOf" value="November 28, 2026" readonly="" style="color:var(--gray);background:#F8F8F6;cursor:default"></td><td>Auto-set to today when you click Apply Updates</td></tr>
       <tr><td>Capital One balance</td><td><input id="set_capBal" type="number" value="60000"></td><td>Sacred principal — never touched</td></tr>
       <tr><td>Capital One APY</td><td><input id="set_capApy" type="number" step="0.001" value="0.032"></td><td>e.g. 0.032 for 3.20%</td></tr>
-      <tr><td>Crypto value (auto)</td><td>$25,532</td><td>Computed live from the crypto accounts below</td></tr>
+      <tr><td>Crypto value (auto)</td><td>$25,567</td><td>Computed live from the crypto accounts below</td></tr>
     </tbody></table>
   </div><div class="data-section">
       <div class="data-section-title" onclick="toggleSection('grp_0')" style="cursor:pointer;user-select:none">
@@ -3232,7 +3232,7 @@ body {
         </tbody>
       </table>
       </div>
-    </div><div class="data-section"><div class="data-section-title" onclick="toggleSection('grp_crypto')" style="cursor:pointer;user-select:none"><span id="caret_grp_crypto" style="display:inline-block;width:1em;color:var(--gray)">▾</span> ₿ Crypto Accounts (edit quantities · auto-priced)</div><div id="grp_crypto" class="section-body"><table class="data-tbl"><thead><tr><th>iTrust Capital (Lisa's IRA)</th><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>ADA</td><td><input type="number" step="any" value="2201.5633" onchange="DATA.cryptoAccounts[0].coins['ADA']=parseFloat(this.value)||0"></td><td>$322</td></tr><tr><td>BTC</td><td><input type="number" step="any" value="0.3164" onchange="DATA.cryptoAccounts[0].coins['BTC']=parseFloat(this.value)||0"></td><td>$18,739</td></tr><tr><td>ETH</td><td><input type="number" step="any" value="2.3467" onchange="DATA.cryptoAccounts[0].coins['ETH']=parseFloat(this.value)||0"></td><td>$3,865</td></tr><tr><td>DOT</td><td><input type="number" step="any" value="22.2755" onchange="DATA.cryptoAccounts[0].coins['DOT']=parseFloat(this.value)||0"></td><td>$14</td></tr><tr><td>SOL</td><td><input type="number" step="any" value="19.6103" onchange="DATA.cryptoAccounts[0].coins['SOL']=parseFloat(this.value)||0"></td><td>$1,390</td></tr><tr><td><strong>Subtotal</strong></td><td></td><td><strong>$24,330</strong></td></tr></tbody></table><table class="data-tbl"><thead><tr><th>Crypto.com</th><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>ETH</td><td><input type="number" step="any" value="0.31848107" onchange="DATA.cryptoAccounts[1].coins['ETH']=parseFloat(this.value)||0"></td><td>$525</td></tr><tr><td>BTC</td><td><input type="number" step="any" value="0.00847665" onchange="DATA.cryptoAccounts[1].coins['BTC']=parseFloat(this.value)||0"></td><td>$502</td></tr><tr><td>SOL</td><td><input type="number" step="any" value="1.6679" onchange="DATA.cryptoAccounts[1].coins['SOL']=parseFloat(this.value)||0"></td><td>$118</td></tr><tr><td>CRO</td><td><input type="number" step="any" value="1216.25" onchange="DATA.cryptoAccounts[1].coins['CRO']=parseFloat(this.value)||0"></td><td>$48</td></tr><tr><td>DOT</td><td><input type="number" step="any" value="14.3257" onchange="DATA.cryptoAccounts[1].coins['DOT']=parseFloat(this.value)||0"></td><td>$9</td></tr><tr><td><strong>Subtotal</strong></td><td></td><td><strong>$1,202</strong></td></tr></tbody></table><p style="font-size:0.75rem;color:var(--gray);margin:6px 0 0">Prices refresh when you click Refresh All Prices. Edit a quantity when your holdings change, then click Apply — the combined total flows into your Investment Portfolio automatically.</p></div></div></div>
+    </div><div class="data-section"><div class="data-section-title" onclick="toggleSection('grp_crypto')" style="cursor:pointer;user-select:none"><span id="caret_grp_crypto" style="display:inline-block;width:1em;color:var(--gray)">▾</span> ₿ Crypto Accounts (edit quantities · auto-priced)</div><div id="grp_crypto" class="section-body"><table class="data-tbl"><thead><tr><th>iTrust Capital (Lisa's IRA)</th><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>ADA</td><td><input type="number" step="any" value="2201.5633" onchange="DATA.cryptoAccounts[0].coins['ADA']=parseFloat(this.value)||0"></td><td>$319</td></tr><tr><td>BTC</td><td><input type="number" step="any" value="0.3164" onchange="DATA.cryptoAccounts[0].coins['BTC']=parseFloat(this.value)||0"></td><td>$18,792</td></tr><tr><td>ETH</td><td><input type="number" step="any" value="2.3467" onchange="DATA.cryptoAccounts[0].coins['ETH']=parseFloat(this.value)||0"></td><td>$3,860</td></tr><tr><td>DOT</td><td><input type="number" step="any" value="22.2755" onchange="DATA.cryptoAccounts[0].coins['DOT']=parseFloat(this.value)||0"></td><td>$14</td></tr><tr><td>SOL</td><td><input type="number" step="any" value="19.6103" onchange="DATA.cryptoAccounts[0].coins['SOL']=parseFloat(this.value)||0"></td><td>$1,380</td></tr><tr><td><strong>Subtotal</strong></td><td></td><td><strong>$24,366</strong></td></tr></tbody></table><table class="data-tbl"><thead><tr><th>Crypto.com</th><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>ETH</td><td><input type="number" step="any" value="0.31848107" onchange="DATA.cryptoAccounts[1].coins['ETH']=parseFloat(this.value)||0"></td><td>$524</td></tr><tr><td>BTC</td><td><input type="number" step="any" value="0.00847665" onchange="DATA.cryptoAccounts[1].coins['BTC']=parseFloat(this.value)||0"></td><td>$503</td></tr><tr><td>SOL</td><td><input type="number" step="any" value="1.6679" onchange="DATA.cryptoAccounts[1].coins['SOL']=parseFloat(this.value)||0"></td><td>$117</td></tr><tr><td>CRO</td><td><input type="number" step="any" value="1216.25" onchange="DATA.cryptoAccounts[1].coins['CRO']=parseFloat(this.value)||0"></td><td>$48</td></tr><tr><td>DOT</td><td><input type="number" step="any" value="14.3257" onchange="DATA.cryptoAccounts[1].coins['DOT']=parseFloat(this.value)||0"></td><td>$9</td></tr><tr><td><strong>Subtotal</strong></td><td></td><td><strong>$1,202</strong></td></tr></tbody></table><p style="font-size:0.75rem;color:var(--gray);margin:6px 0 0">Prices refresh when you click Refresh All Prices. Edit a quantity when your holdings change, then click Apply — the combined total flows into your Investment Portfolio automatically.</p></div></div></div>
   <!-- PRICE REFRESH -->
   <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:1.25rem">
     <div style="font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:0.5rem">📡 Live Price Refresh — Finnhub</div>
@@ -3251,8 +3251,8 @@ body {
       <button class="update-btn" style="background:var(--purple);margin:0" onclick="refreshDividends()">💰 Refresh Dividends</button>
       <button class="update-btn" style="background:var(--gold);margin:0" onclick="refreshCryptoOnly()" title="Update crypto prices only — stock prices, dividends and the as-of date are left untouched">₿ Refresh Crypto Only</button>
     </div>
-    <span class="update-msg" id="priceMsg">✓ 57 updated · 6 manual · 1 not found</span>
-    <div id="priceProgress" style="margin-top: 0.75rem; font-family: &quot;DM Mono&quot;, monospace; font-size: 0.75rem; color: var(--gray); line-height: 1.8; max-height: 140px; overflow-y: auto; background: var(--lgray); border-radius: 6px; padding: 8px 10px; display: block;"><span style="color:var(--gold)">◎ FDGRX — mutual fund ($52.69) · update manually at fund website</span><br><span style="color:var(--gold)">◎ MDXBX — mutual fund ($9.78) · update manually at fund website</span><br><span style="color:var(--gold)">◎ FDRXX — mutual fund ($1) · update manually at fund website</span><br><span style="color:var(--gold)">◎ SWVXX — mutual fund ($1) · update manually at fund website</span><br><span style="color:var(--gold)">◎ WTSCER — mutual fund ($339.11) · update manually at fund website</span><br><span style="color:var(--gold)">◎ BREQI1 — mutual fund ($1057.8) · update manually at fund website</span><br><span style="color:var(--teal)">✓ O — $60.51</span><br><span style="color:var(--teal)">✓ PTY — $10.6</span><br><span style="color:var(--teal)">✓ ET — $18.96</span><br><span style="color:var(--teal)">✓ ARCC — $19.11</span><br><span style="color:var(--teal)">✓ SPG — $235.27</span><br><span style="color:var(--teal)">✓ IRM — $104.36</span><br><span style="color:var(--teal)">✓ MAIN — $58.12</span><br><span style="color:var(--teal)">✓ OKE — $87.74</span><br><span style="color:var(--teal)">✓ DLR — $167.16</span><br><span style="color:var(--teal)">✓ LADR — $8.79</span><br><span style="color:var(--teal)">✓ STAG — $37.68</span><br><span style="color:var(--teal)">✓ IIPR — $47.73</span><br><span style="color:var(--teal)">✓ PBA — $49.57</span><br><span style="color:var(--teal)">✓ SPDW — $47.48</span><br><span style="color:var(--teal)">✓ SCHM — $34.69</span><br><span style="color:var(--teal)">✓ VUG — $80.73</span><br><span style="color:var(--teal)">✓ VTV — $223.8</span><br><span style="color:var(--teal)">✓ UTF — $25.32</span><br><span style="color:var(--teal)">✓ BME — $46.53</span><br><span style="color:var(--teal)">✓ SCHD — $35.67</span><br><span style="color:var(--teal)">✓ PDO — $11.44</span><br><span style="color:var(--teal)">✓ WPC — $66.97</span><br><span style="color:var(--teal)">✓ VICI — $25.12</span><br><span style="color:var(--teal)">✓ DFP — $18.8</span><br><span style="color:var(--teal)">✓ PLD — $126.95</span><br><span style="color:var(--teal)">✓ SCHZ — $22.49</span><br><span style="color:var(--teal)">✓ BLOK — $45.1</span><br><span style="color:var(--teal)">✓ DIS — $127.24</span><br><span style="color:var(--teal)">✓ NLOP — $7.09</span><br><span style="color:var(--teal)">✓ SCHA — $32.5</span><br><span style="color:var(--teal)">✓ SCHE — $33.32</span><br><span style="color:var(--teal)">✓ SCHC — $46.48</span><br><span style="color:var(--teal)">✓ PFFA — $17.38</span><br><span style="color:var(--teal)">✓ BIZD — $12.49</span><br><span style="color:var(--teal)">✓ GOF — $8.66</span><br><span style="color:var(--teal)">✓ THQ — $18.32</span><br><span style="color:var(--teal)">✓ AMLP — $49.27</span><br><span style="color:var(--teal)">✓ AGNC — $8.36</span><br><span style="color:var(--teal)">✓ BSTZ — $23.79</span><br><span style="color:var(--teal)">✓ JPC — $6.81</span><br><span style="color:var(--teal)">✓ JRI — $11.08</span><br><span style="color:var(--teal)">✓ ABR — $1.23</span><br><span style="color:var(--teal)">✓ JEPI — $56.73</span><br><span style="color:var(--teal)">✓ BTO — $36.79</span><br><span style="color:var(--teal)">✓ UTG — $31.73</span><br><span style="color:var(--teal)">✓ BCX — $10.92</span><br><span style="color:var(--teal)">✓ PDI — $14.18</span><br><span style="color:var(--teal)">✓ GHY — $10.59</span><br><span style="color:var(--teal)">✓ JEPQ — $53.95</span><br><span style="color:var(--teal)">✓ EPD — $36.28</span><br><span style="color:var(--teal)">✓ ORCL — $107.13</span><br><span style="color:var(--teal)">✓ TPL — $263.51</span><br><span style="color:var(--teal)">✓ SPCX — $133.59</span><br><span style="color:var(--teal)">✓ THW — $12.98</span><br><span style="color:var(--teal)">✓ WES — $41.04</span><br><span style="color:var(--teal)">✓ BAM — $53.56</span><br><span style="color:var(--teal)">✓ ANT — $91.88</span><br><span style="color:#B05020">✗ SNSXX — not found (check ticker symbol)</span><br><br>Fetching crypto prices… <span style="color:var(--teal)">✓ 6 crypto prices</span><br><strong style="color:var(--teal)">Done. 57 prices updated · 6 mutual funds need manual update · click Apply to recalculate.</strong></div>
+    <span class="update-msg" id="priceMsg">✓ 6 crypto prices updated</span>
+    <div id="priceProgress" style="margin-top: 0.75rem; font-family: &quot;DM Mono&quot;, monospace; font-size: 0.75rem; color: var(--gray); line-height: 1.8; max-height: 140px; overflow-y: auto; background: var(--lgray); border-radius: 6px; padding: 8px 10px; display: block;">Fetching crypto prices only (stock prices unchanged)…<br><span style="color:var(--teal)">✓ BTC — $59,393</span><br><span style="color:var(--teal)">✓ ETH — $1,645</span><br><span style="color:var(--teal)">✓ ADA — $0.1449</span><br><span style="color:var(--teal)">✓ DOT — $0.6373</span><br><span style="color:var(--teal)">✓ SOL — $70.38</span><br><span style="color:var(--teal)">✓ CRO — $0.0394</span><br><br><strong style="color:var(--teal)">Done. Crypto $25,532 → $25,567 (+$35). Dashboard recalculated — stock prices and as-of date untouched. Click Save Dashboard to keep it.</strong></div>
   </div>
 
   <!-- ADD POSITION -->
@@ -3332,7 +3332,7 @@ body {
     <button class="update-btn" onclick="applyUpdates()">↻ Apply Updates &amp; Recalculate</button>
     <button class="update-btn" style="background:var(--navy)" onclick="saveDashboard()">💾 Save Dashboard</button>
     <button class="update-btn" style="background:transparent;color:var(--navy);padding:8px 10px;font-size:0.85rem" onclick="updateGitHubToken()" title="Update GitHub token">⚙️</button>
-    <span class="update-msg" id="updateMsg" style="">✓ Dashboard updated — 7:58:40 AM</span>
+    <span class="update-msg" id="updateMsg" style="">✓ Dashboard updated — 1:23:53 PM</span>
   </div>
 </div>
 </div>
@@ -3349,7 +3349,7 @@ body {
     "balance": 60000,
     "apy": 0.032
   },
-  "crypto": 25531.914390810798,
+  "crypto": 25567.408523204598,
   "cryptoAccounts": [
     {
       "name": "iTrust Capital (Lisa's IRA)",
@@ -3373,16 +3373,16 @@ body {
     }
   ],
   "cryptoPrices": {
-    "BTC": 59226,
-    "ETH": 1647,
-    "ADA": 0.146152,
-    "DOT": 0.647666,
-    "SOL": 70.87,
-    "CRO": 0.03927024
+    "BTC": 59393,
+    "ETH": 1645,
+    "ADA": 0.1449,
+    "DOT": 0.637258,
+    "SOL": 70.38,
+    "CRO": 0.03938018
   },
   "cryptoSubtotals": {
-    "iTrust Capital (Lisa's IRA)": 24330.093224404598,
-    "Crypto.com": 1201.8211664062
+    "iTrust Capital (Lisa's IRA)": 24365.641376748998,
+    "Crypto.com": 1201.7671464556
   },
   "holdings": [
     {
