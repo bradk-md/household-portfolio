@@ -5199,7 +5199,7 @@ function parseXLSXRows(rows, filename) {
   msg.style.display = 'block';
 
   let updated = 0, notFound = [], autoAdded = 0, paymentFlags = []; const manualHolds = [], avg4Notes = []; const PAY_TOL = 0.005; // per-payment match tolerance (was 2%)
-  let symCol=-1, qtyCol=-1, prxCol=-1, costCol=-1, divCol=-1, acctCol=-1, acctNumCol=-1, estAnnCol=-1, valCol=-1, mktValColIdx=-1;
+  let symCol=-1, qtyCol=-1, prxCol=-1, costCol=-1, divCol=-1, acctCol=-1, acctNumCol=-1, estAnnCol=-1, valCol=-1, mktValColIdx=-1, secYieldCol=-1;
   const FIDELITY_EXCLUDE = ['250209168','Z25678403','258632434'];
 
   // Fidelity account number → dashboard account name
@@ -5266,6 +5266,7 @@ function parseXLSXRows(rows, filename) {
       divCol       = row.findIndex(h => h.toLowerCase().includes('last div') || h.toLowerCase().includes('amount per share'));
       mktValColIdx = row.findIndex(h => h.toLowerCase().includes('mkt val') || h.toLowerCase() === 'market value');
       estAnnCol  = row.findIndex(h => h.toLowerCase().includes('est. annual income') || h.toLowerCase().includes('estimated annual'));
+      secYieldCol = row.findIndex(h => h.toLowerCase().trim() === 'sec yield'); // money-market funds derive div from this (Fidelity only)
       acctCol    = row.findIndex(h => h.toLowerCase().includes('account name'));
       acctNumCol = row.findIndex(h => h.toLowerCase().includes('account number'));
       valCol      = row.findIndex(h => h.toLowerCase().includes('current value') || h.toLowerCase().includes('market value'));
@@ -5428,6 +5429,25 @@ function parseXLSXRows(rows, filename) {
         DATA.holdings[idx].shares = shares;
         if (price  && price > 0) DATA.holdings[idx].price     = price;
         if (cost   && cost  > 0) DATA.holdings[idx].costBasis = cost;
+        // Money-market funds (Nov 2026): Fidelity exports no per-payment amount for cash positions
+        // (FDRXX/SPAXX), so there is nothing for payment-change detection to use — historically the
+        // div was hand-entered. Instead derive it from the SEC yield column (Fidelity's 7-day yield,
+        // an annualized forward rate): annual div/share = SEC yield% / 100 * NAV (NAV = $1.00 for a
+        // money-market fund). Auto-applies silently on every upload; only FDRXX/SPAXX take this path,
+        // and only when the file actually has a SEC yield value (Schwab's file has none, so SWVXX etc.
+        // stay manual). Skips payment-change detection entirely for these.
+        if ((ticker === 'FDRXX' || ticker === 'SPAXX') && secYieldCol >= 0 && secYieldCol < row.length) {
+          const sy = parseFloat(String(row[secYieldCol]).replace('%','').trim());
+          if (!isNaN(sy) && sy > 0 && sy < 50) {
+            const nav = (price && price > 0) ? price : (h.price > 0 ? h.price : 1);
+            const annDiv = parseFloat((sy / 100 * nav).toFixed(4));
+            if (Math.abs((h.div || 0) - annDiv) / (h.div || 1) > 0.0001) DATA.holdings[idx].div = annDiv;
+            delete DATA.holdings[idx].divManual;   // SEC yield now drives it
+            delete DATA.holdings[idx].divHold;
+            updated++; found = true;
+            return; // skip payment-change detection for money-market funds
+          }
+        }
         // Payment-change detection (Aug 2026): the file's per-share amount (lastDiv) is the
         // exact per-payment. Compare it to the last recorded per-payment (stored annual div
         // ÷ frequency). If it MATCHES (within PAY_TOL, 0.5% since Nov 2026), the fund paid its normal amount → use
