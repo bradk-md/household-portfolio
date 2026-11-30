@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retirement Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#0D6B52;--teal-lt:#E6F4EF;--purple:#4A42A8;--blue:#1557A0;--blue-lt:#E4EEF9;--red:#A33A2E;--red-lt:#FBEAE7;
+    --navy:#141E35;--gold:#B8960C;--gold-lt:#FEF8E4;--gray:#5A5E6B;--lgray:#F4F4F2;--border:#E2E4E9;--white:#fff;--text:#1A1C23;--bg:#F0F1EE}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+  .tabs{display:flex;flex-wrap:wrap;background:var(--navy);padding:0 2rem;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  .tab-btn{font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:1rem 1.1rem;color:rgba(255,255,255,.5);text-decoration:none;cursor:pointer;background:none;border:none}
+  .tab-btn.active{color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+  .tab-btn:hover{color:#fff}
+  @media(max-width:600px){.tabs{padding:0 8px}.tab-btn{padding:.8rem .6rem;font-size:.7rem}}
+  .wrap{max-width:1100px;margin:0 auto;padding:22px 20px}
+  h1{font-family:'DM Serif Display',serif;font-size:1.7rem;margin:0 0 2px;color:var(--navy);font-weight:400}
+  h2{font-size:1rem;margin:0 0 12px;color:var(--navy);font-weight:600}
+  .sub{color:var(--gray);font-size:0.86rem;margin:0 0 16px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+  .inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 16px}
+  .inputs label{display:block;font-size:0.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--gray);margin-bottom:4px}
+  .inputs input,.inputs select{width:100%;font-family:'DM Mono',monospace;font-size:0.86rem;border:1px solid var(--border);border-radius:8px;padding:7px 9px;background:#fff;color:var(--text)}
+  .inputs .hint{font-size:0.68rem;color:var(--gray);margin-top:3px}
+  .btnrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .btnrow button{font-family:'DM Sans',sans-serif;font-size:0.8rem;background:#fff;border:1px solid var(--border);border-radius:8px;padding:7px 12px;cursor:pointer;color:var(--text)}
+  .btnrow button:hover{background:var(--lgray)}
+  .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+  .tcard{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 16px}
+  .tcard .lbl{font-size:0.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--gray)}
+  .tcard .val{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--navy)}
+  .tcard .meta{font-size:0.72rem;color:var(--gray)}
+  .val.neg{color:var(--red)} .val.pos{color:var(--teal)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:0.76rem;color:var(--gray);margin-bottom:8px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .sw{width:16px;height:0;border-top:3px solid}
+  .chartbox{position:relative;height:320px}
+  .tblwrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:0.8rem}
+  th{font-size:0.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gray);text-align:right;padding:6px 8px;border-bottom:2px solid var(--border);white-space:nowrap;font-weight:500}
+  th:first-child,td:first-child{text-align:left}
+  td{font-family:'DM Mono',monospace;text-align:right;padding:5px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+  tr.ss td{background:var(--blue-lt)} tr.rmd td:first-child::after{content:' RMD';font-size:0.6rem;color:var(--gold);margin-left:4px}
+  td.neg{color:var(--red)} td.pos{color:var(--teal)}
+  .note{font-size:0.76rem;color:var(--gray);background:var(--gold-lt);border:1px solid #EAD89A;border-radius:8px;padding:10px 14px;line-height:1.55}
+  #status{font-size:0.78rem;color:var(--gray);margin:-8px 0 14px}
+</style></head>
+<body>
+<div class="tabs">
+  <a class="tab-btn" href="index.html">&#128202; Dashboard</a>
+  <a class="tab-btn" href="calendar.html">&#128197; Dividend Calendar</a>
+  <a class="tab-btn" href="scorecard.html">&#128200; Growth Scorecard</a>
+  <a class="tab-btn active" href="retirement.html">&#127958;&#65039; Retirement Plan</a>
+  <a class="tab-btn" href="index.html#data">&#9881;&#65039; Update Holdings</a>
+</div>
+<div class="wrap">
+  <h1>Retirement Withdrawal Plan</h1>
+  <p class="sub">Income-only: the withdrawal comes from Pillar 1 dividends and Cap One interest. Nothing is sold. Pillar 3 (LTC) and the 401k are left untouched.</p>
+  <div id="status">Loading live holdings&hellip;</div>
+
+  <div class="card">
+    <h2>Assumptions</h2>
+    <div class="inputs">
+      <div><label>Retirement starts (Jan 1)</label><input id="start" type="number" step="1"></div>
+      <div><label>Monthly withdrawal ($)</label><input id="wd" type="number" step="100"><div class="hint">in start-year dollars</div></div>
+      <div><label>Inflation / COLA (%)</label><input id="inf" type="number" step="0.1"><div class="hint">raises withdrawal and SS</div></div>
+      <div><label>Dividend growth (%)</label><input id="g" type="number" step="0.1"><div class="hint">3 = goal &middot; 2.5 = trend</div></div>
+      <div><label>P2/P3 divs swept to P1</label><select id="sweep"><option value="1">Yes, reinvest</option><option value="0">No</option></select></div>
+      <div><label>Years to model</label><input id="yrs" type="number" step="1"></div>
+      <div><label>Brad SS ($/mo, today's $)</label><input id="ssb" type="number" step="1"></div>
+      <div><label>Brad SS starts (YYYY-MM)</label><input id="ssbd" type="month"></div>
+      <div><label>Lisa SS ($/mo, today's $)</label><input id="ssl" type="number" step="1"></div>
+      <div><label>Lisa SS starts (YYYY-MM)</label><input id="ssld" type="month"></div>
+      <div><label>P2 (401k) growth (%)</label><input id="p2g" type="number" step="0.1"></div>
+      <div><label>P3 (LTC) price growth (%)</label><input id="p3g" type="number" step="0.1"><div class="hint">price-only; divs swept</div></div>
+    </div>
+    <div class="btnrow"><button onclick="resetDefaults()">Reset to defaults</button></div>
+  </div>
+
+  <div class="totals" id="tiles"></div>
+
+  <div class="card">
+    <h2>Pillar 1 income vs. inflation-adjusted withdrawal (per month)</h2>
+    <div class="legend"><span><i class="sw" style="border-color:#0D6B52"></i>Pillar 1 income (incl. Cap One)</span><span><i class="sw" style="border-color:#B8960C;border-top-style:dashed"></i>Withdrawal</span><span><i class="sw" style="border-color:#1557A0;border-top-style:dotted"></i>Household (withdrawal + SS)</span></div>
+    <div class="chartbox"><canvas id="chart" role="img" aria-label="Pillar 1 monthly income versus withdrawal and household income by year"></canvas></div>
+  </div>
+
+  <div class="card">
+    <h2>Year by year</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+  </div>
+
+  <div class="note" id="notes"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var SKIP={GPool:1,VGIntl:1,BREQI1:1,WTSCER:1,Cash:1,SWVXX:1,FDRXX:1};
+var FALLBACK={asOf:'November 30, 2026 (snapshot)',p1v:1175531,p1d:84142,p2v:365107,p3v:373895,sweep:8728,capBal:60000,apy:0.032};
+var DEF={start:2027,wd:7200,inf:2.5,g:2.5,sweep:'1',yrs:30,ssb:4031,ssbd:'2029-07',ssl:3211,ssld:'2029-12',p2g:7,p3g:6.1};
+var KEY='retirePlanInputs', S=null, chart=null;
+var IDS=Object.keys(DEF);
+
+function summarize(D){
+  var s={asOf:D.asOf,p1v:0,p1d:0,p2v:0,p3v:0,sweep:0,capBal:(D.capOne||{}).balance||0,apy:(D.capOne||{}).apy||0};
+  (D.holdings||[]).forEach(function(h){
+    var v=h.shares*h.price, d=h.shares*(h.div||0);
+    if(h.pillar===1){s.p1v+=v;s.p1d+=d;}
+    else{ if(h.pillar===2)s.p2v+=v; else s.p3v+=v; if(!SKIP[h.ticker])s.sweep+=d; }
+  });
+  return s;
+}
+function extractDATA(html){
+  var a=html.indexOf('/*DATA_START*/'),b=html.indexOf('/*DATA_END*/');
+  var seg=(a>=0&&b>=0)?html.slice(a,b):html;
+  var ci=seg.indexOf('const DATA'),bi=seg.indexOf('{',ci),depth=0,i=bi;
+  for(;i<seg.length;i++){var c=seg[i];if(c==='{')depth++;else if(c==='}'){depth--;if(depth===0)break;}}
+  return (new Function('return ('+seg.slice(bi,i+1)+')'))();
+}
+function loadInputs(){var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  IDS.forEach(function(k){var el=document.getElementById(k);el.value=(saved[k]!==undefined?saved[k]:DEF[k]);el.oninput=recalc;el.onchange=recalc;});}
+function saveInputs(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function resetDefaults(){try{localStorage.removeItem(KEY);}catch(e){}IDS.forEach(function(k){document.getElementById(k).value=DEF[k];});recalc();}
+function read(){var o={};IDS.forEach(function(k){o[k]=document.getElementById(k).value;});return o;}
+function num(v,d){v=parseFloat(v);return isNaN(v)?d:v;}
+function ym(s){var p=String(s||'').split('-');return {y:parseInt(p[0],10)||9999,m:parseInt(p[1],10)||1};}
+function monthsIn(year,d){if(year<d.y)return 0;if(year>d.y)return 12;return 13-d.m;}
+var $=function(v){return (v<0?'-$':'$')+Math.abs(Math.round(v)).toLocaleString();};
+var $M=function(v){return '$'+(v/1e6).toFixed(2)+'M';};
+
+function model(o){
+  var start=Math.round(num(o.start,2027)),inf=num(o.inf,2.5)/100,g=num(o.g,2.5)/100,sweep=o.sweep==='1',n=Math.max(1,Math.min(50,Math.round(num(o.yrs,30))));
+  var wd0=num(o.wd,7200)*12,p2g=num(o.p2g,7)/100,p3g=num(o.p3g,6.1)/100;
+  var Y=S.p1v?S.p1d/S.p1v:0, cap=S.capBal*S.apy;
+  var div=S.p1d,extra=0,p1v=S.p1v,p2=S.p2v,p3=S.p3v,sw=S.sweep,base=2027;
+  var bd=ym(o.ssbd),ld=ym(o.ssld),ssb=num(o.ssb,0),ssl=num(o.ssl,0);
+  for(var y=base;y<start;y++){ var inc=div+extra+cap, add=inc-cap+(sweep?sw:0); p1v+=add; extra=extra*(1+g)+add*Y; div*=1+g; sw*=1+g; p2*=1+p2g; p3*=1+p3g; }
+  var rows=[];
+  for(var t=0;t<n;t++){
+    var yr=start+t, inc=div+extra+cap, w=wd0*Math.pow(1+inf,t), sur=inc-w;
+    var f=Math.pow(1+inf,yr-2026), ss=ssb*f*monthsIn(yr,bd)+ssl*f*monthsIn(yr,ld);
+    var add=Math.max(sur,0)+(sweep?sw:0);
+    rows.push({yr:yr,inc:inc,w:w,sur:sur,add:add,ss:ss,hh:w+ss,hhReal:(w+ss)/f,p1v:p1v,tot:p1v+p2+p3+S.capBal,full:monthsIn(yr,bd)===12&&monthsIn(yr,ld)===12});
+    p1v+=add; extra=extra*(1+g)+add*Y; div*=1+g; sw*=1+g; p2*=1+p2g; p3*=1+p3g;
+  }
+  return rows;
+}
+function tile(l,v,m,cls){return '<div class="tcard"><div class="lbl">'+l+'</div><div class="val '+(cls||'')+'">'+v+'</div><div class="meta">'+m+'</div></div>';}
+function recalc(){
+  if(!S)return; var o=read(); saveInputs(o); var R=model(o); if(!R.length)return;
+  var short=R.filter(function(r){return r.sur<0;}).length, r0=R[0], rl=R[R.length-1], r10=R[Math.min(9,R.length-1)];
+  var fullSS=R.filter(function(r){return r.full;})[0];
+  document.getElementById('tiles').innerHTML=
+    tile('Pillar 1 income today',$( (S.p1d+S.capBal*S.apy)/12)+'/mo',$(S.p1d/12)+' divs + '+$(S.capBal*S.apy/12)+' Cap One')+
+    tile('Year 1 coverage',$(r0.inc/12)+' / '+$(r0.w/12),'income vs. withdrawal, '+r0.yr)+
+    tile('Surplus in '+r10.yr,$(r10.sur/12)+'/mo','',r10.sur<0?'neg':'pos')+
+    tile('Surplus in '+rl.yr,$(rl.sur/12)+'/mo','',rl.sur<0?'neg':'pos')+
+    tile('Years income falls short',short+' of '+R.length,short?'gap covered from cash, not sales':'income covers every year',short?'neg':'pos')+
+    tile('Household with both SS',fullSS?$(fullSS.hhReal/12)+'/mo':'n/a',fullSS?'gross, today\'s dollars, from '+fullSS.yr:'')+
+    tile('Total portfolio '+rl.yr,$M(rl.tot),'P1 '+$M(rl.p1v)+' + P2/P3 + Cap One');
+  var h='<tr><th>Year</th><th>P1 income/mo</th><th>Withdrawal/mo</th><th>Surplus/mo</th><th>Reinvested/yr</th><th>SS/mo</th><th>Household/mo</th><th>Household today\'s $</th><th>P1 value</th><th>Total portfolio</th></tr>';
+  R.forEach(function(r){var cls=(r.ss>0?'ss':'')+(r.yr>=2037&&r.yr<2037+1?' rmd':'');
+    h+='<tr class="'+cls+'"><td>'+r.yr+'</td><td>'+$(r.inc/12)+'</td><td>'+$(r.w/12)+'</td><td class="'+(r.sur<0?'neg':'pos')+'">'+$(r.sur/12)+'</td><td>'+$(r.add)+'</td><td>'+(r.ss?$(r.ss/12):'—')+'</td><td>'+$(r.hh/12)+'</td><td>'+$(r.hhReal/12)+'</td><td>'+$M(r.p1v)+'</td><td>'+$M(r.tot)+'</td></tr>';});
+  document.getElementById('tbl').innerHTML=h;
+  var L=R.map(function(r){return r.yr;});
+  var ds=[{label:'P1 income',data:R.map(function(r){return r.inc/12;}),borderColor:'#0D6B52',borderWidth:2.5,pointRadius:0,fill:'+1',backgroundColor:'rgba(13,107,82,0.10)'},
+          {label:'Withdrawal',data:R.map(function(r){return r.w/12;}),borderColor:'#B8960C',borderDash:[6,4],borderWidth:2,pointRadius:0},
+          {label:'Household',data:R.map(function(r){return r.hh/12;}),borderColor:'#1557A0',borderDash:[2,3],borderWidth:2,pointRadius:0}];
+  if(!chart){chart=new Chart(document.getElementById('chart'),{type:'line',data:{labels:L,datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+$(c.parsed.y)+'/mo';}}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#5A5E6B',maxTicksLimit:12}},y:{grid:{color:'#E2E4E9'},ticks:{color:'#5A5E6B',callback:function(v){return '$'+(v/1000).toFixed(0)+'K';}}}}}});}
+  else{chart.data.labels=L;chart.data.datasets.forEach(function(d,i){d.data=ds[i].data;});chart.update();}
+  document.getElementById('notes').innerHTML='<b>How this works.</b> Starting point is the dashboard as of '+S.asOf+': Pillar 1 '+$(S.p1v)+' paying '+$(S.p1d)+'/yr, including the HSAs and money-market interest, plus Cap One '+$(S.capBal)+' at '+(S.apy*100).toFixed(2)+'%. '+
+   'Each year, Pillar 1 dividends grow at the dividend growth rate and the withdrawal rises with inflation. Any surplus, plus the swept P2/P3 dividends ('+$(S.sweep)+'/yr today, growing at the same rate), is reinvested into Pillar 1 at today\'s '+((S.p1v?S.p1d/S.p1v:0)*100).toFixed(2)+'% yield. If income falls short, the gap comes from cash. No shares are sold. '+
+   'Pillar 1 prices are held flat. Pillar 2 compounds untouched, and Pillar 3 grows on price only. If retirement starts after 2027, all income is reinvested until the start year. '+
+   'Social Security is entered in today\'s dollars and rises with inflation; blue rows are years with SS. RMDs begin in 2037 (both turn 75). They force Traditional IRA money out, but reinvesting it in the Joint account keeps this income stream intact. They do add taxable income. All figures are before tax.';
+}
+(function init(){
+  loadInputs();
+  fetch('index.html?nc='+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(html){
+    S=summarize(extractDATA(html));document.getElementById('status').textContent='Live holdings as of '+S.asOf+'.';recalc();
+  }).catch(function(){S=FALLBACK;document.getElementById('status').textContent='Using the '+FALLBACK.asOf+' figures. Open from your dashboard site to use live holdings.';recalc();});
+})();
+</script></body></html>
