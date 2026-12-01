@@ -34,7 +34,7 @@
     ],
     [
      "Roth conversions",
-     "On hold for 2026 and while working. Revisit when retirement date (66–67) is set — best window is the low-income years between the last paycheck and Social Security/RMDs, kept under IRMAA cliffs and bracket targets. Lisa IRA → Lisa Roth IRA · pure growth positions only",
+     "On hold for 2026 and while working — one exception: a single conversion in early January 2027 (VICI, 875sh, ~$21.5K, in kind from Lisa IRA to Lisa Roth IRA), the only one planned for 2027. Revisit when retirement date (66–67) is set — best window is the low-income years between the last paycheck and Social Security/RMDs, kept under IRMAA cliffs and bracket targets. Lisa IRA → Lisa Roth IRA · pure growth positions only",
      "Permanently removes dollars from future RMDs · grows tax-free · no RMDs on Roth · but conversion income raises MAGI (IRMAA, two years later) and the tax is paid from outside cash"
     ],
     [
@@ -141,6 +141,13 @@
      "TBD",
      "Sets 2028 premiums",
      "No conversions or IRA withdrawals in 2026"
+    ],
+    [
+     "2027 (working)",
+     "[TBD — one conversion adds ~$21.5K]",
+     "TBD",
+     "Sets 2029 premiums",
+     "One Roth conversion only: VICI, early January 2027"
     ],
     [
      "Retirement year (66–67)",
@@ -283,7 +290,7 @@
      "[VERIFY: ~$480,000?]",
      "÷ 26.5",
      "[VERIFY: ~$18,113?]",
-     "Reduced by annual Roth conversions"
+     "Reduced by Roth conversions (2027: VICI only)"
     ],
     [
      "Total RMDs",
@@ -323,15 +330,15 @@
     ],
     [
      "Invest in",
-     "SCHG · VTI · VXUS — pure growth only, never income positions"
+     "2027: VICI (an income position, moved in kind). Otherwise SCHG · VTI · VXUS — pure growth positions"
     ],
     [
      "Timing",
-     "On hold 2026. Revisit once the retirement date (66–67) is set — typically the low-income years before Social Security and RMDs"
+     "2027: single conversion in early January (VICI only). After that, on hold until the retirement date (66–67) is set — typically the low-income years before Social Security and RMDs"
     ],
     [
      "Amount per year",
-     "Sized to stay within the target bracket and below the next IRMAA cliff — paid from outside cash"
+     "2027: ~$21.5K (875sh × $24.59 at the Dec 1 2026 price; actual = value on the day). Later years: sized to stay within the target bracket and below the next IRMAA cliff. Paid from outside cash"
     ],
     [
      "Bracket ceiling",
@@ -347,7 +354,7 @@
     ],
     [
      "10-yr projection",
-     "[VERIFY: ~$141,000?] in Lisa Roth by Year 10 at $15-20K/yr conversions"
+     "[VERIFY: ~$141,000?] in Lisa Roth by Year 10 at $15-20K/yr conversions (illustrative; the 2027 plan is the single VICI conversion)"
     ]
    ]
   },
@@ -481,11 +488,11 @@
      "Small ~$4K distribution — K-1 cleanup"
     ],
     [
-     "ON HOLD",
-     "Lisa Roth first conversion",
+     "JAN 2027",
+     "Lisa Roth first conversion — VICI (875sh, in kind)",
      "Lisa IRA → Lisa Roth",
-     "Revisit when retirement date is set",
-     "No conversions in 2026"
+     "Income stays (~$134/mo), now tax-free",
+     "Only conversion for 2027 · tax from outside cash · confirm with CPA"
     ],
     [
      "LATER",
