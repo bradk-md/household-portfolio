@@ -105,8 +105,14 @@
     {
      "status": "🟠 Planned",
      "action": "Lisa Roth IRA conversions — SCHG + VTI + VXUS only (on hold for 2026)",
-     "notes": "No Roth conversions in 2026 to keep taxable income down for April 2027 tax bill · when resumed: maximize 24% bracket · pure growth positions only",
+     "notes": "No Roth conversions in 2026 to keep taxable income down for April 2027 tax bill · when resumed: maximize 24% bracket · pure growth positions only · 2027: VICI is the only conversion planned (see next item)",
      "date": "On hold 2026 — revisit when retirement date is set"
+    },
+    {
+     "status": "🟠 Planned",
+     "action": "Roth conversion — move VICI (875sh) from Lisa IRA to Lisa Roth IRA, in kind",
+     "notes": "The ONLY Roth conversion planned for 2027 · taxable at the share value on conversion day (~$21.5K at $24.59 today) · pay the tax from outside cash · shares move, no sale · income stays in the household (+$134/mo, now tax-free in the Roth) · confirm timing and amount with your CPA",
+     "date": "Early January 2027"
     },
     {
      "status": "🟠 Planned",
