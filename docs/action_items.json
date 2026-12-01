@@ -27,12 +27,6 @@
     },
     {
      "status": "🟡 Partial",
-     "action": "Buy BCX to ~250sh target (commodities exposure) — {BCX_REMAINING}sh remaining",
-     "notes": "Lisa IRA · +$209/yr at full target · watch NAV discount ~-7%",
-     "date": "Slowed — cash reserve first"
-    },
-    {
-     "status": "🟡 Partial",
      "action": "Build THW toward 1,050sh target — {THW_REMAINING}sh remaining (HQH dropped → THQ preferred)",
      "notes": "Lisa IRA · add on pullback",
      "date": "Slowed — cash reserve first"
@@ -154,6 +148,12 @@
    "items": [
     {
      "category": "Income Portfolio Builds"
+    },
+    {
+     "status": "✅ Done",
+     "action": "Reached BCX target — Lisa IRA now 300sh (goal was ~250sh)",
+     "notes": "Commodities exposure built out · raise the target here if you want to keep adding",
+     "date": "December 1, 2026"
     },
     {
      "status": "✅ Done",
