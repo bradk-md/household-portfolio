@@ -29,12 +29,12 @@
    "rows": [
     [
      "401k contributions",
-     "Stay Traditional pre-tax — maximize including super catch-up ($4,750/yr while Brad age 60-63)",
-     "Reduces current MAGI · preserves bracket room for Roth conversions · deduction too valuable to give up in final 2 working years"
+     "Traditional pre-tax for now — maximize, including the standard catch-up (the age 60–63 “super” catch-up no longer applies at 64; confirm limits with the plan). May switch some or all to Roth during the year depending on the tax picture — decide as the year unfolds",
+     "Reduces current MAGI · preserves bracket room for Roth conversions · deduction valuable in the final working years · a Roth switch is possible if the tax picture changes"
     ],
     [
      "Roth conversions",
-     "On hold for 2026 and while working — one exception: a single conversion in early January 2027 (VICI, 875sh, ~$21.5K, in kind from Lisa IRA to Lisa Roth IRA), the only one planned for 2027. Revisit when retirement date (66–67) is set — best window is the low-income years between the last paycheck and Social Security/RMDs, kept under IRMAA cliffs and bracket targets. Lisa IRA → Lisa Roth IRA · pure growth positions only",
+     "On hold for 2026 and while working — one exception: a single conversion in early January 2027 (VICI, 875sh, ~$21.5K, in kind from Lisa IRA to Lisa Roth IRA), the only one planned for 2027. Revisit when the retirement date is set (target 2027–2028) — best window is the low-income years between the last paycheck and Social Security/RMDs, kept under IRMAA cliffs and bracket targets. Lisa IRA → Lisa Roth IRA · pure growth positions only",
      "Permanently removes dollars from future RMDs · grows tax-free · no RMDs on Roth · but conversion income raises MAGI (IRMAA, two years later) and the tax is paid from outside cash"
     ],
     [
@@ -50,7 +50,7 @@
   },
   {
    "type": "p",
-   "text": "IRMAA (Income-Related Monthly Adjustment Amount) is a Medicare surcharge added to Part B and Part D premiums when household MAGI exceeds thresholds. It uses a two-year lookback — 2027 premiums are based on 2025 income, 2028 on 2026, and so on. MAGI includes tax-exempt interest. Brad turns 65 in June 2027 and Lisa in November 2027; Brad can likely delay Part B while covered by Oracle's plan. Retirement is expected at 66–67 (not yet set), so a retirement-year income appeal would apply to a later year than 2027."
+   "text": "IRMAA (Income-Related Monthly Adjustment Amount) is a Medicare surcharge added to Part B and Part D premiums when household MAGI exceeds thresholds. It uses a two-year lookback — 2027 premiums are based on 2025 income, 2028 on 2026, and so on. MAGI includes tax-exempt interest. Brad turns 65 in June 2027 and Lisa in November 2027; Brad can likely delay Part B while covered by Oracle's plan. Retirement is targeted for 2027–2028 (not yet set — plan for the earlier date and extend if you choose). Because of the two-year lookback, premiums will keep reflecting working-year income for up to two years after retirement, so an income-change appeal (SSA-44) is likely worth planning for."
   },
   {
    "type": "h2",
@@ -143,14 +143,14 @@
      "No conversions or IRA withdrawals in 2026"
     ],
     [
-     "2027 (working)",
+     "2027 (working · possible retirement year)",
      "[TBD — one conversion adds ~$21.5K]",
      "TBD",
      "Sets 2029 premiums",
      "One Roth conversion only: VICI, early January 2027"
     ],
     [
-     "Retirement year (66–67)",
+     "Retirement year (target 2027–2028)",
      "[TBD]",
      "—",
      "—",
@@ -252,58 +252,65 @@
   },
   {
    "type": "h2",
-   "text": "Projected RMDs — first year (conservative estimates, to be refreshed)"
+   "text": "Projected RMDs — first year (2037; rough high-end estimates)"
   },
   {
    "type": "table",
    "widths": [
     2600,
-    2400,
-    1600,
-    2200,
-    3200
+    2100,
+    1500,
+    1800,
+    3000
    ],
    "header": [
     "Account",
-    "Est. 2035 Balance",
-    "IRS Factor",
+    "Est. 2037 Balance",
+    "IRS Factor (age 75)",
     "First Year RMD",
     "Notes"
    ],
    "rows": [
     [
      "Brad Traditional IRA",
-     "[VERIFY: ~$450,000?]",
-     "÷ 26.5",
-     "[VERIFY: ~$16,981?]",
-     "Pillar 1 income positions"
+     "~$662,000",
+     "÷ 24.6",
+     "~$26,911",
+     "Pillar 1 income positions · no withdrawals assumed"
     ],
     [
      "Brad 401k (Pillar 2)",
-     "[VERIFY: ~$700,000?]",
-     "÷ 26.5",
-     "[VERIFY: ~$26,415?]",
-     "Conservative — no contributions after retirement"
+     "~$630,000",
+     "÷ 24.6",
+     "~$25,610",
+     "Pillar 2 · $28K/yr contributions through 2027 · treated as fully pre-tax"
     ],
     [
      "Lisa Traditional IRA",
-     "[VERIFY: ~$480,000?]",
-     "÷ 26.5",
-     "[VERIFY: ~$18,113?]",
-     "Reduced by Roth conversions (2027: VICI only)"
+     "~$619,000",
+     "÷ 24.6",
+     "~$25,163",
+     "Pillar 1 income positions · VICI (~$21.6K) removed for the Jan 2027 Roth conversion"
+    ],
+    [
+     "Lisa 401k (Pillar 2)",
+     "~$34,000",
+     "÷ 24.6",
+     "~$1,382",
+     "Pillar 2 · $17K/yr contributions through 2027 · treated as fully pre-tax"
     ],
     [
      "Total RMDs",
-     "[VERIFY: ~$1,630,000?]",
+     "~$1,945,000",
      "",
-     "[VERIFY: ~$61,509?]",
-     "Factor decreases annually — RMDs grow each year"
+     "~$79,065",
+     "Assumes 5% total return, no withdrawals or other conversions before 2037 — retirement withdrawals and future Roth conversions would lower these. Roth IRAs and HSAs excluded (no RMDs)"
     ]
    ]
   },
   {
    "type": "p",
-   "text": "RMDs largely replace IRA withdrawals already planned for living expenses (~$42K/yr). The additional ~$19K forced above living needs flows into the joint brokerage for reinvestment. Total MAGI in the first RMD year [CONFIRM] — well below IRMAA threshold."
+   "text": "RMDs largely replace IRA withdrawals already planned for living expenses (~$42K/yr). At these high-end estimates roughly $37K/yr would be forced above living needs and flow into the joint brokerage for reinvestment. Total MAGI in the first RMD year [CONFIRM — recheck against IRMAA thresholds at these higher figures]."
   },
   {
    "type": "h2",
@@ -334,7 +341,7 @@
     ],
     [
      "Timing",
-     "2027: single conversion in early January (VICI only). After that, on hold until the retirement date (66–67) is set — typically the low-income years before Social Security and RMDs"
+     "2027: single conversion in early January (VICI only). After that, on hold until the retirement date (target 2027–2028) is set — typically the low-income years before Social Security and RMDs"
     ],
     [
      "Amount per year",
@@ -364,7 +371,7 @@
   },
   {
    "type": "p",
-   "text": "Brad has an RSU vest scheduled for September 2027. At a 66–67 retirement this vest likely occurs before retiring, but any later vests may forfeit depending on Oracle policy. Worth one call to Oracle HR or the stock plan administrator BEFORE setting a firm retirement date."
+   "text": "Brad has an RSU vest scheduled for September 2027. With retirement now targeted for 2027–2028, this vest may fall right around the retirement date, and unvested RSUs may be forfeited depending on Oracle policy. Worth one call to Oracle HR or the stock plan administrator BEFORE setting a firm retirement date — it matters more now."
   },
   {
    "type": "table",
@@ -443,7 +450,7 @@
      "Oracle MetLife — port coverage",
      "Oracle benefit",
      "Preserves life cover",
-     "Within 31 days of Oracle departure · at retirement (66–67) · mark calendar on actual departure"
+     "Within 31 days of Oracle departure · at retirement (target 2027–2028) · mark calendar on actual departure"
     ],
     [
      "NOW",
