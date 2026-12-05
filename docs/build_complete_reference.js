@@ -157,6 +157,58 @@ children.push(h1('Crypto Holdings (speculative)', GOLD));
 children.push(sub(`Total ~${fmtMoney(s.crypto)} · not part of retirement income plan`));
 
 // ═══════════════════════════════════════════════════════════════
+// EXPOSURE MAP — classification from exposure.json, dollars/percentages computed live
+// ═══════════════════════════════════════════════════════════════
+function renderExposure(children) {
+  if (!fs.existsSync('./exposure.json')) return;
+  const ex = JSON.parse(fs.readFileSync('./exposure.json','utf8'));
+  const valBy = {};
+  for (const p of data.holdings) valBy[p.ticker] = (valBy[p.ticker]||0) + posVal(p);
+  const inv = s.investTotal;
+  const k = v => '$' + (v/1000).toFixed(1) + 'K';
+  const span = (text, fill, bold, color) => new TableCell({
+    borders, columnSpan: 5, width: { size: 10800, type: WidthType.DXA },
+    shading: { fill, type: ShadingType.CLEAR }, margins: { top: 60, bottom: 60, left: 110, right: 110 },
+    children: [new Paragraph({ children:[new TextRun({ text, bold, color: color||'000000', size: 17, font:'Calibri' })] })]
+  });
+  children.push(new Paragraph({ children:[new TextRun({text:'',size:8})], spacing:{after:0}, pageBreakBefore:true }));
+  children.push(h1(ex.title, NAVY));
+  children.push(sub(`Live from the dashboard as of ${s.asOf} · % = share of invested assets (${fmtMoney(inv)})`));
+  children.push(new Paragraph({ children:[new TextRun({text:ex.summary,size:17,font:'Calibri'})], spacing:{after:100} }));
+  children.push(new Paragraph({ children:[new TextRun({text:'New-money rule: ',bold:true,size:17,color:NAVY,font:'Calibri'}), new TextRun({text:ex.newMoneyRule,size:17,font:'Calibri'})], spacing:{after:120} }));
+  const w = [2100, 4600, 1200, 900, 2000];
+  const seen = new Set();
+  const rows = [ headerRow(['Group','Holdings (value)','Value','% invested','—'], w) ];
+  rows.pop();
+  rows.push(new TableRow({ children: ['Group','Holdings (value)','Value','% invested','Note'].map((t,i)=>cell(t,{bold:true,fill:'EEEEEE',width:w[i],size:16,align:(i===2||i===3)?R:L})) }));
+  for (const t of ex.tiers) {
+    const tickers = t.groups.flatMap(g=>g.tickers);
+    const tv = tickers.reduce((a,x)=>a+(valBy[x]||0),0);
+    tickers.forEach(x=>seen.add(x));
+    rows.push(new TableRow({ children:[ span(`${t.label}  ·  ${k(tv)}  ·  ${fmtPct(tv/inv*100)} of invested  —  ${t.guidance}`, t.fill, true, '000000') ] }));
+    for (const g of t.groups) {
+      const items = g.tickers.filter(x=>(valBy[x]||0)>0.5).sort((a,b)=>valBy[b]-valBy[a]);
+      const gv = items.reduce((a,x)=>a+valBy[x],0);
+      const list = items.map(x=>`${x} ${k(valBy[x])}`).join(' · ');
+      rows.push(new TableRow({ children:[
+        cell(g.name,{bold:true,width:w[0],size:15}), cell(list,{width:w[1],size:15}),
+        cell(fmtMoney(gv),{width:w[2],size:15,align:R}), cell(fmtPct(gv/inv*100),{width:w[3],size:15,align:R}),
+        cell(g.note||'',{width:w[4],size:14,color:GRAY,italics:true}) ] }));
+    }
+  }
+  const unclassified = Object.keys(valBy).filter(x=>!seen.has(x) && valBy[x]>0.5).sort((a,b)=>valBy[b]-valBy[a]);
+  if (unclassified.length) {
+    const uv = unclassified.reduce((a,x)=>a+valBy[x],0);
+    rows.push(new TableRow({ children:[ span(`UNCLASSIFIED — add to exposure.json  ·  ${k(uv)}  ·  ${fmtPct(uv/inv*100)}`, 'FFFF99', true, 'C00000') ] }));
+    rows.push(new TableRow({ children:[ cell('New / unlisted',{bold:true,width:w[0],size:15,color:'C00000'}), cell(unclassified.map(x=>`${x} ${k(valBy[x])}`).join(' · '),{width:w[1],size:15,color:'C00000'}), cell(fmtMoney(uv),{width:w[2],size:15,align:R}), cell(fmtPct(uv/inv*100),{width:w[3],size:15,align:R}), cell('Assign a tier',{width:w[4],size:14,color:'C00000'}) ] }));
+  }
+  children.push(table(w, rows));
+  children.push(spacer(60));
+  children.push(new Paragraph({ children:[new TextRun({text:ex.disclaimer,size:15,italics:true,color:GRAY,font:'Calibri'})], spacing:{after:120} }));
+}
+renderExposure(children);
+
+// ═══════════════════════════════════════════════════════════════
 // NARRATIVE RENDERER — appends hand-maintained narrative.json below the data
 // ═══════════════════════════════════════════════════════════════
 function renderNarrative(children) {

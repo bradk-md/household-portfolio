@@ -1,0 +1,223 @@
+{
+ "_comment": "EXPOSURE MAP source for the Complete Reference. Hand-maintained classification (judgment, not a risk model). Dollar amounts and percentages are computed live from the dashboard at build time. When a new ticker is added to the dashboard, add it to a group here; unlisted holdings show as UNCLASSIFIED in the doc.",
+ "title": "Exposure Map — Credit & Financial-Cycle Guidance",
+ "summary": "Many income holdings are paid by borrowers (companies, mortgage owners, banks). When the economy weakens, defaults rise, these prices tend to fall together, and some payouts get cut (as with ABR). Leverage inside many of the funds makes the moves bigger. Tiers below show how much each group depends on that, and where new money should go. Percentages are of total invested assets (Pillars 1-3).",
+ "newMoneyRule": "New money goes to LOW-tier groups first. Do not add to HIGH-tier groups. MEDIUM-HIGH: hold, add sparingly (small BTO/BAM adds are fine; new NNN as a small starter). Decide a target ceiling for the HIGH tier and review it at each quarterly check.",
+ "disclaimer": "Classification is judgment, not a risk model. Broad index funds and 401k funds hold some financials (typically 10-20% of a broad index) that are not separated out here. Not financial or tax advice.",
+ "tiers": [
+  {
+   "id": "high",
+   "label": "HIGH — credit-linked",
+   "guidance": "DO NOT ADD",
+   "fill": "F8D7DA",
+   "groups": [
+    {
+     "name": "Credit CEFs",
+     "tickers": [
+      "PDI",
+      "PDO",
+      "PTY",
+      "GOF",
+      "GHY"
+     ],
+     "note": "Multi-sector and high-yield credit funds; leveraged"
+    },
+    {
+     "name": "Preferred securities",
+     "tickers": [
+      "PFFA",
+      "JPC",
+      "DFP"
+     ],
+     "note": "Mostly bank and financial issuers"
+    },
+    {
+     "name": "BDCs",
+     "tickers": [
+      "MAIN",
+      "ARCC",
+      "BIZD"
+     ],
+     "note": "Loans to mid-sized private companies"
+    },
+    {
+     "name": "Mortgage lenders",
+     "tickers": [
+      "AGNC",
+      "LADR",
+      "ABR"
+     ],
+     "note": "Mortgage credit and rate sensitive; ABR dividend suspended"
+    }
+   ]
+  },
+  {
+   "id": "medhigh",
+   "label": "MEDIUM-HIGH — rate / property / financial-sector",
+   "guidance": "HOLD · ADD SPARINGLY",
+   "fill": "FDE5CC",
+   "groups": [
+    {
+     "name": "REITs",
+     "tickers": [
+      "O",
+      "SPG",
+      "IRM",
+      "PLD",
+      "WPC",
+      "DLR",
+      "VICI",
+      "STAG",
+      "IIPR",
+      "NLOP"
+     ],
+     "note": "Rate and property-cycle sensitive; O is the largest single holding; NNN would overlap (starter size only)"
+    },
+    {
+     "name": "Financial equity",
+     "tickers": [
+      "BTO",
+      "BAM"
+     ],
+     "note": "Bank, insurer and asset-manager stocks (equity, not loans); small adds OK, do not build large"
+    }
+   ]
+  },
+  {
+   "id": "med",
+   "label": "MEDIUM — energy / equity-market risk",
+   "guidance": "OK IN MODERATION",
+   "fill": "FFF4CC",
+   "groups": [
+    {
+     "name": "Midstream / energy",
+     "tickers": [
+      "ET",
+      "AMLP",
+      "OKE",
+      "EPD",
+      "PBA",
+      "WES"
+     ],
+     "note": "Commodity-volume and leverage risk, not credit"
+    },
+    {
+     "name": "Covered-call income",
+     "tickers": [
+      "JEPI",
+      "JEPQ"
+     ],
+     "note": "Equity-market risk; capped upside"
+    },
+    {
+     "name": "Real-asset CEF",
+     "tickers": [
+      "JRI"
+     ],
+     "note": "Mix of REIT, infrastructure and some credit"
+    }
+   ]
+  },
+  {
+   "id": "low",
+   "label": "LOW — different drivers",
+   "guidance": "OK TO ADD · PREFERRED HOME FOR NEW MONEY",
+   "fill": "DDF0E3",
+   "groups": [
+    {
+     "name": "Utilities & infrastructure",
+     "tickers": [
+      "UTF",
+      "UTG"
+     ],
+     "note": "Regulated, steady cash flows"
+    },
+    {
+     "name": "Dividend equity",
+     "tickers": [
+      "SCHD"
+     ],
+     "note": "Broad dividend index; includes some banks"
+    },
+    {
+     "name": "Healthcare CEFs",
+     "tickers": [
+      "BME",
+      "THQ",
+      "THW"
+     ],
+     "note": "Healthcare equity; high payouts partly return of capital (THQ)"
+    },
+    {
+     "name": "Tech & crypto",
+     "tickers": [
+      "BSTZ",
+      "BLOK"
+     ],
+     "note": "Volatile but not credit-linked"
+    },
+    {
+     "name": "Resources",
+     "tickers": [
+      "BCX"
+     ],
+     "note": "Commodities and resources"
+    },
+    {
+     "name": "High-quality bonds",
+     "tickers": [
+      "MDXBX",
+      "SCHZ"
+     ],
+     "note": "Rate risk, little credit risk"
+    },
+    {
+     "name": "Single stocks",
+     "tickers": [
+      "ORCL",
+      "DIS"
+     ],
+     "note": "Company-specific"
+    },
+    {
+     "name": "Cash & money market",
+     "tickers": [
+      "SWVXX",
+      "SNSXX",
+      "FDRXX"
+     ],
+     "note": "Cash reserve"
+    }
+   ]
+  },
+  {
+   "id": "growth",
+   "label": "BROAD EQUITY — Pillars 2 and 3",
+   "guidance": "GROWTH ENGINE · LOW FINANCIAL WEIGHT",
+   "fill": "E4E9F2",
+   "groups": [
+    {
+     "name": "Growth & broad index funds",
+     "tickers": [
+      "GPool",
+      "FDGRX",
+      "VGIntl",
+      "BREQI1",
+      "WTSCER",
+      "SCHA",
+      "SPDW",
+      "SCHM",
+      "SCHC",
+      "SCHE",
+      "VUG",
+      "VTV",
+      "TPL",
+      "SPCX",
+      "ANT"
+     ],
+     "note": "GPool is very close to FDGRX (per Brad), ~3% financials but ~50% tech; risk here is tech/AI concentration, not credit"
+    }
+   ]
+  }
+ ]
+}
