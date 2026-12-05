@@ -128,12 +128,6 @@
     },
     {
      "status": "🟠 Planned",
-     "action": "Add to UTG (Reaves Utility Income) — Brad Roth IRA",
-     "notes": "When Roth cash is available · check premium/discount to NAV first",
-     "date": "When Roth cash available"
-    },
-    {
-     "status": "🟠 Planned",
      "action": "Balance credit / financial-cycle exposure — follow the Exposure Map (Complete Reference)",
      "notes": "Credit-linked tier is the largest concentration: do not add to PIMCO funds, GOF, GHY, preferreds (PFFA/JPC/DFP), BDCs (MAIN/ARCC/BIZD) or mortgage lenders (AGNC/LADR/ABR) · new money to utilities, healthcare, SCHD, bonds · BTO/BAM small adds only · NNN = small starter · decide a target ceiling for the credit tier",
      "date": "Ongoing — each new buy"
@@ -166,6 +160,12 @@
      "action": "Reached BCX target — Lisa IRA now 300sh (goal was ~250sh)",
      "notes": "Commodities exposure built out · raise the target here if you want to keep adding",
      "date": "December 1, 2026"
+    },
+    {
+     "status": "✅ Done",
+     "action": "UTG add complete — Brad Roth IRA now 620sh (Roth cash deployed)",
+     "notes": "Chosen as the top build in the Roth: smallest of the four Roth CEF positions, utilities diversifier, monthly payer · BTO can wait for the next Roth cash",
+     "date": "December 5, 2026"
     },
     {
      "status": "✅ Done",
