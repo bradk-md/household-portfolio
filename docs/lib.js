@@ -2,6 +2,8 @@ const fs = require('fs');
 
 function loadData() {
   const raw = JSON.parse(fs.readFileSync('/home/claude/rebuild/data_clean.json', 'utf8'));
+  // Account rename (Dec 5 2026): Lisa's 401k holds mixed funds — old key mapped to the plain name
+  for (const h of raw.holdings) { if (h.acct === 'Lisa 401k Roth' || h.acct === 'Lisa Roth 401k') h.acct = 'Lisa 401k'; }
   return raw;
 }
 

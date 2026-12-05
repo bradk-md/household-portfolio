@@ -113,7 +113,7 @@ for (const p of brad401k) {
 }
 p2Rows.push(dataRow(['401K TOTAL', '', '', fmtMoney(p2Total), '100%'], p2Widths, [{bold:true,fill:LIGHT},{fill:LIGHT},{fill:LIGHT},{bold:true,fill:LIGHT},{bold:true,fill:LIGHT}]));
 children.push(table(p2Widths, p2Rows));
-children.push(new Paragraph({ children: [new TextRun({ text: `Brad contributing ~$28K/yr pre-tax.`, size: 15, italics: true, color: GRAY, font: 'Calibri' })], spacing: { before: 80, after: 100 } }));
+children.push(new Paragraph({ children: [new TextRun({ text: `Brad contributing ~$28K/yr.`, size: 15, italics: true, color: GRAY, font: 'Calibri' })], spacing: { before: 80, after: 100 } }));
 
 children.push(new Paragraph({ children: [new TextRun({ text: '401k growth projections', bold: true, size: 19, color: NAVY, font: 'Calibri' })], spacing: { before: 100, after: 60 } }));
 const gWidths = [2500, 1715, 1715, 1715, 1715];
@@ -121,7 +121,7 @@ const gRows = [headerRow(['Scenario', 'Now', 'Year 5', 'Year 10', 'Year 15'], gW
 gRows.push(dataRow(['7% CAGR — average', fmtMoney(p2Total), fmtMoney(grow(p2Total,0.07,5)), fmtMoney(grow(p2Total,0.07,10)), fmtMoney(grow(p2Total,0.07,15))], gWidths));
 gRows.push(dataRow(['9% CAGR — above average', fmtMoney(p2Total), fmtMoney(grow(p2Total,0.09,5)), fmtMoney(grow(p2Total,0.09,10)), fmtMoney(grow(p2Total,0.09,15))], gWidths));
 children.push(table(gWidths, gRows));
-children.push(new Paragraph({ children: [new TextRun({ text: `No withdrawals planned until RMDs at age 73 (Brad: 2035). Brad contributing ~$28,000/yr pre-tax. Combined with Pillar 1 income and Pillar 3 LTC, total investable portfolio currently stands at ${fmtMoney(s.investTotal,0)}.`, size: 15, italics: true, color: GRAY, font: 'Calibri' })], spacing: { before: 80, after: 200 } }));
+children.push(new Paragraph({ children: [new TextRun({ text: `No withdrawals planned until RMDs at age 75 (Brad: 2037). Brad contributing ~$28,000/yr. Combined with Pillar 1 income and Pillar 3 LTC, total investable portfolio currently stands at ${fmtMoney(s.investTotal,0)}.`, size: 15, italics: true, color: GRAY, font: 'Calibri' })], spacing: { before: 80, after: 200 } }));
 
 children.push(h1('Pillar 3 Health / LTC Self-Insurance', BLUE));
 children.push(new Paragraph({ children: [new TextRun({ text: 'Pure growth · no income counted · both avg LTC scenarios covered TODAY', size: 17, color: GRAY, font: 'Calibri' })], spacing: { after: 80 } }));

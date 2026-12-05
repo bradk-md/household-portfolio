@@ -22,12 +22,12 @@ function tickerList(acct, pillar = 1) {
 }
 
 // Pillar 2 accounts
-let p2Total = 0, brad401k = 0, lisaRoth401k = 0;
+let p2Total = 0, brad401k = 0, lisa401k = 0;
 data.holdings.filter(p => p.pillar === 2).forEach(p => {
   const v = posVal(p);
   p2Total += v;
   if (p.acct === 'Brad 401k') brad401k += v;
-  if (p.acct === 'Lisa 401k Roth' || p.acct === 'Lisa Roth 401k') lisaRoth401k += v;
+  if (p.acct === 'Lisa 401k Roth' || p.acct === 'Lisa Roth 401k' || p.acct === 'Lisa 401k') lisa401k += v;
 });
 
 // Pillar 3 accounts (LTC portions)
@@ -158,7 +158,7 @@ body{font-family:'DM Sans',sans-serif;background:#FAFAF8;color:#1A1C23;padding:2
   <div class="sum-card sum-teal" style="border:2px solid #0D6B52">
     <div class="sum-label">Total All-In Income</div>
     <div class="sum-val">${fmtMoney(allInInc)}/yr</div>
-    <div class="sum-sub">${fmtMoney(allInInc/12)}/mo &nbsp;·&nbsp; incl. ${fmtMoney(ai.p2p3Inc)}/yr P2/P3 divs harvested → redeployed to P1</div>
+    <div class="sum-sub">${fmtMoney(allInInc/12)}/mo &nbsp;·&nbsp; incl. ${fmtMoney(ai.p2p3Inc/12)}/mo &nbsp;·&nbsp; ${fmtMoney(ai.p2p3Inc)}/yr P2/P3 divs harvested → redeployed to P1</div>
   </div>
   <div class="sum-card sum-teal">
     <div class="sum-label">Pillar 1 — Income Holdings</div>
@@ -221,20 +221,20 @@ ${acctOrder.map(acctCard).join('\n')}
 <div class="pillar">
   <div class="pillar-hdr">
     <h2>Pillar 2 — Growth</h2>
-    <span class="badge badge-purple">Brad 401k (Oracle/Fidelity) + Lisa Roth 401k (Reed Integration) &nbsp;·&nbsp; ${fmtMoney(p2Total)} &nbsp;·&nbsp; pure growth · ${p2pct} of portfolio</span>
+    <span class="badge badge-purple">Brad 401k (Oracle/Fidelity) + Lisa 401k (Reed Integration) &nbsp;·&nbsp; ${fmtMoney(p2Total)} &nbsp;·&nbsp; pure growth · ${p2pct} of portfolio</span>
   </div>
   <div class="acct-grid" style="grid-template-columns:repeat(2,1fr)">
     <div class="acct-card">
-      <div class="acct-name">Brad 401k — Traditional · Oracle / Fidelity</div>
+      <div class="acct-name">Brad 401k — Oracle / Fidelity</div>
       <div class="acct-val">${fmtMoney(brad401k)}</div>
-      <div class="acct-inc" style="color:var(--purple)">Pre-tax · RMDs begin 2035</div>
+      <div class="acct-inc" style="color:var(--purple)">Tax mix varies · swept to IRAs a few times a year</div>
       <div class="acct-note">${p2Note('Brad 401k')} &nbsp;·&nbsp; Contributing ~$28K/yr</div>
     </div>
     <div class="acct-card">
-      <div class="acct-name">Lisa Roth 401k — Reed Integration / Fidelity</div>
-      <div class="acct-val">${fmtMoney(lisaRoth401k)}</div>
-      <div class="acct-inc" style="color:var(--purple)">Roth · tax-free · no RMD requirement</div>
-      <div class="acct-note">${p2Note('Lisa 401k Roth')} &nbsp;·&nbsp; Contributing ~$17K/yr</div>
+      <div class="acct-name">Lisa 401k — Reed Integration / Fidelity</div>
+      <div class="acct-val">${fmtMoney(lisa401k)}</div>
+      <div class="acct-inc" style="color:var(--purple)">Tax mix varies · swept to IRAs a few times a year</div>
+      <div class="acct-note">${p2Note('Lisa 401k')} &nbsp;·&nbsp; Contributing ~$17K/yr</div>
     </div>
   </div>
   <div class="subtotal">
@@ -252,10 +252,10 @@ ${acctOrder.map(acctCard).join('\n')}
     </div>
     <div class="proj-card">
       <div class="proj-hdr-purple">Key Notes</div>
-      <div class="proj-row"><span class="proj-yr">Brad RMDs begin</span><span class="proj-val">2035 (age 73)</span></div>
-      <div class="proj-row"><span class="proj-yr">Lisa RMDs</span><span class="proj-val">None required (Roth)</span></div>
-      <div class="proj-row"><span class="proj-yr">Brad contributions</span><span class="proj-val">~$28K/yr pre-tax</span></div>
-      <div class="proj-row"><span class="proj-yr">Lisa contributions</span><span class="proj-val">~$17K/yr Roth</span></div>
+      <div class="proj-row"><span class="proj-yr">Brad RMDs begin</span><span class="proj-val">2037 (age 75)</span></div>
+      <div class="proj-row"><span class="proj-yr">Lisa RMDs begin</span><span class="proj-val">2037 (age 75)</span></div>
+      <div class="proj-row"><span class="proj-yr">Brad contributions</span><span class="proj-val">~$28K/yr</span></div>
+      <div class="proj-row"><span class="proj-yr">Lisa contributions</span><span class="proj-val">~$17K/yr</span></div>
       <div class="proj-row"><span class="proj-yr">Both cease at</span><span class="proj-val">Retirement</span></div>
     </div>
   </div>
