@@ -69,9 +69,10 @@
       "VICI",
       "STAG",
       "IIPR",
-      "NLOP"
+      "NLOP",
+      "NNN"
      ],
-     "note": "Rate and property-cycle sensitive; O is the largest single holding; NNN would overlap (starter size only)"
+     "note": "Rate and property-cycle sensitive; O is the largest single holding; NNN (new Dec 2026, net-lease like O) overlaps O — build in small steps"
     },
     {
      "name": "Financial equity",

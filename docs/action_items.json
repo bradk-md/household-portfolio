@@ -31,7 +31,7 @@
     {
      "status": "🟡 Pending",
      "action": "Brad IRA — build NNN toward ~491sh (110sh started Dec 8) — ~381sh remaining (~$15.4K)",
-     "notes": "Next: direct 401k→Traditional IRA transfer (GPool, P2; no tax, not a conversion) · then trim FDGRX after its year-end distribution (VUG: 309sh left) · finishing adds ≈ +$78.74/mo → ≈ $7,401.57/mo · SWVXX cash stays untouched · no rush",
+     "notes": "Next: direct 401k→Traditional IRA transfer (GPool, P2; no tax, not a conversion) · then trim FDGRX after its year-end distribution (VUG: 309sh left) · finishing adds ≈ +$78.74/mo → ≈ $7,396.65/mo · SWVXX cash stays untouched · no rush",
      "date": "In steps — no rush"
     },
     {
@@ -49,7 +49,7 @@
     {
      "status": "🟠 Planned",
      "action": "Later options: more UTF (cap ≈ 4% of portfolio) and BME in Lisa IRA via further SCHA trims (hold SCHA ≥ ~$75–80K; ~2,565sh now); optional OKE (~$15K) and JEPI (~$10K) in Brad IRA",
-     "notes": "Dec 8 trades ≈ $7,322.83/mo (est. until the dashboard is saved) · finishing NNN ≈ $7,401.57 · ~$598/mo gap to $8,000 · rest from reinvested Roth dividends, organic growth, Sep 2027 RSU vest",
+     "notes": "Dashboard monthly total after the Dec 8 trades: $7,317.91 · finishing NNN ≈ $7,396.65 · ~$603/mo gap to $8,000 · rest from reinvested Roth dividends, organic growth, Sep 2027 RSU vest",
      "date": "2027"
     }
    ]
@@ -209,7 +209,7 @@
     {
      "status": "✅ Done",
      "action": "Started NNN — bought 110sh @ $40.46 (+$22.73/mo)",
-     "notes": "Brad IRA · new P1 position · 6.13% yield · est. monthly total after Dec 8 trades ≈ $7,322.83 (+$127.77/mo; not on the dashboard until saved)",
+     "notes": "Brad IRA · new P1 position · 6.13% yield · dashboard monthly total after Dec 8 trades: $7,317.91 (+$122.86/mo vs Dec 5: +$127.77 from the buys, −$5.00 Roth cash interest after the UTG buy)",
      "date": "December 8, 2026"
     },
     {
