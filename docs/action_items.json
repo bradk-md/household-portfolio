@@ -22,14 +22,35 @@
     {
      "status": "🟡 Pending",
      "action": "Buy SCHD to complete target 3,520sh — {SCHD_REMAINING}sh remaining",
-     "notes": "Lisa IRA · buy in low $30s · income builds as completed",
-     "date": "Slowed — cash reserve first"
+     "notes": "Lisa IRA · fund from recurring Lisa IRA dividends (~$1.8K/mo) · ETF (no premium/discount), buy any day · +$18.66/mo when the last 210sh are done",
+     "date": "Ongoing — from dividends"
     },
     {
-     "status": "🟡 Partial",
-     "action": "Build THW toward 1,050sh target — {THW_REMAINING}sh remaining (HQH dropped → THQ preferred)",
-     "notes": "Lisa IRA · add on pullback",
-     "date": "Slowed — cash reserve first"
+     "category": "Near Term — $8,000/mo Income Plan · funded by trimming P2/P3, no new cash · started Dec 8, 2026"
+    },
+    {
+     "status": "🟡 Pending",
+     "action": "Brad IRA — build NNN toward ~491sh (110sh started Dec 8) — ~381sh remaining (~$15.4K)",
+     "notes": "Next: direct 401k→Traditional IRA transfer (GPool, P2; no tax, not a conversion) · then trim FDGRX after its year-end distribution (VUG: 309sh left) · finishing adds ≈ +$78.74/mo → ≈ $7,401.57/mo · SWVXX cash stays untouched · no rush",
+     "date": "In steps — no rush"
+    },
+    {
+     "status": "🟡 Pending",
+     "action": "Brad Roth IRA — no trades: reinvest new dividends (~$2,330/mo) into UTG; add BTO or BAM when the discount/price is right",
+     "notes": "≈ +$15/mo of income per month of dividends reinvested · UTG, UTF and OKE overlap (infrastructure) — spread across UTG/BTO · no Roth conversions",
+     "date": "Ongoing"
+    },
+    {
+     "status": "🟡 Pending",
+     "action": "Rebuild SWVXX cash in Brad IRA (~$3.6K) and Lisa IRA (~$2.5K) from recurring dividends",
+     "notes": "Hold the cash · Lisa IRA dividends first split between SWVXX and SCHD · Brad IRA ≈ $2.0K/mo, Lisa IRA ≈ $1.8K/mo",
+     "date": "Next dividend cycles"
+    },
+    {
+     "status": "🟠 Planned",
+     "action": "Later options: more UTF (cap ≈ 4% of portfolio) and BME in Lisa IRA via further SCHA trims (hold SCHA ≥ ~$75–80K; ~2,565sh now); optional OKE (~$15K) and JEPI (~$10K) in Brad IRA",
+     "notes": "Dec 8 trades ≈ $7,322.83/mo (est. until the dashboard is saved) · finishing NNN ≈ $7,401.57 · ~$598/mo gap to $8,000 · rest from reinvested Roth dividends, organic growth, Sep 2027 RSU vest",
+     "date": "2027"
     }
    ]
   },
@@ -105,19 +126,19 @@
     {
      "status": "🟠 Planned",
      "action": "Lisa Roth IRA conversions — SCHG + VTI + VXUS only (on hold for 2026)",
-     "notes": "No Roth conversions in 2026 to keep taxable income down for April 2027 tax bill · when resumed: maximize 24% bracket · pure growth positions only · 2027: VICI is the only conversion planned (see next item)",
+     "notes": "No Roth conversions in 2026 to keep taxable income down for April 2027 tax bill · when resumed: maximize 24% bracket · pure growth positions only · 2027: the VICI conversion is on hold and may be deferred (see next item)",
      "date": "On hold 2026 — revisit when retirement date is set"
     },
     {
-     "status": "🟠 Planned",
-     "action": "Roth conversion — move VICI (875sh) from Lisa IRA to Lisa Roth IRA, in kind",
-     "notes": "The ONLY Roth conversion planned for 2027 · taxable at the share value on conversion day (~$21.5K at $24.59 today) · pay the tax from outside cash · shares move, no sale · income stays in the household (+$134/mo, now tax-free in the Roth) · confirm timing and amount with your CPA",
-     "date": "Early January 2027"
+     "status": "🟠 On hold",
+     "action": "Roth conversion — move VICI (875sh) from Lisa IRA to Lisa Roth IRA, in kind — ON HOLD, may defer",
+     "notes": "Was the only conversion planned for 2027 · why consider it: VICI is beaten down, so converting now lets any recovery grow tax-free in the Roth · why it may wait: it adds ~$21.5K (at $24.59) to 2027 taxable income, and IRMAA looks back two years (2027 income sets 2029 premiums) · VICI stays in Lisa IRA meanwhile, income unchanged (+$134/mo) · revisit when the retirement date is set · confirm timing and amount with your CPA",
+     "date": "On hold — revisit with retirement date"
     },
     {
      "status": "🟠 Planned",
      "action": "Continue 401k Traditional contributions — Brad",
-     "notes": "Reduced to free up monthly cash flow (may reduce a bit more) · super catch-up limit $34,750/yr while age 60-63 · cease at retirement",
+     "notes": "Reduced to free up monthly cash flow (may reduce a bit more) · standard catch-up applies at 64 (the age 60–63 'super' catch-up no longer applies) — confirm limits with the plan · cease at retirement",
      "date": "Until retirement"
     },
     {
@@ -154,6 +175,42 @@
    "items": [
     {
      "category": "Income Portfolio Builds"
+    },
+    {
+     "status": "✅ Done",
+     "action": "Sold 463.6037sh SCHA — 305.6037 @ $32.14 + 158 @ $32.20 = $14,909.70",
+     "notes": "Lisa IRA (LTC) · P3 trim to fund P1 income buys · 2,565sh (~$82K) remain · SCHA kept above the ~$75–80K small-cap floor",
+     "date": "December 8, 2026"
+    },
+    {
+     "status": "✅ Done",
+     "action": "Bought 86sh BME @ $46.53 → 1,086sh (+$22.54/mo)",
+     "notes": "Lisa IRA · avg cost ≈ $42.55 · yield on cost ≈ 7.39%",
+     "date": "December 8, 2026"
+    },
+    {
+     "status": "✅ Done",
+     "action": "Bought 450sh THW @ $12.8877 → 1,400sh — target reached (+$49.50/mo)",
+     "notes": "Lisa IRA · avg cost ≈ $13.06 · yield on cost ≈ 10.1% · variable payer (10%-of-NAV managed distribution since Sep 2026)",
+     "date": "December 8, 2026"
+    },
+    {
+     "status": "✅ Done",
+     "action": "Bought 200sh UTF @ $25.37 → 2,780sh (+$33.00/mo)",
+     "notes": "Lisa IRA · yield on cost ≈ 7.86% · ≈ 3.6% of portfolio",
+     "date": "December 8, 2026"
+    },
+    {
+     "status": "✅ Done",
+     "action": "Sold 56sh VUG @ $80.19 = $4,490.64",
+     "notes": "Brad IRA (LTC) · P3 trim · 309sh remain",
+     "date": "December 8, 2026"
+    },
+    {
+     "status": "✅ Done",
+     "action": "Started NNN — bought 110sh @ $40.46 (+$22.73/mo)",
+     "notes": "Brad IRA · new P1 position · 6.13% yield · est. monthly total after Dec 8 trades ≈ $7,322.83 (+$127.77/mo; not on the dashboard until saved)",
+     "date": "December 8, 2026"
     },
     {
      "status": "✅ Done",
@@ -544,6 +601,6 @@
   "SCHD_target": 3520,
   "BCX_target": 250,
   "BCX_target_acct": "Lisa IRA",
-  "THW_target": 1050
+  "THW_target": 1400
  }
 }
