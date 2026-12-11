@@ -183,13 +183,16 @@ function payMonths(h){if(MONTHS_OVERRIDE[h.ticker])return MONTHS_OVERRIDE[h.tick
 function perPayment(h){if(h.pmts&&h.pmts.length)return h.pmts[0]*h.shares;var ppy=PPY[h.freq]||0;return ppy?(h.div/ppy)*h.shares:0;}
 /* Pay days for holding h inside month (y,m). A declared date always wins. The month's estimate is dropped
    when a declared date for the same ticker sits within 15 days of it (that payment is already known,
-   even if it slipped into the neighbouring month). */
+   even if it slipped into the neighbouring month). A declared entry may also carry "covers":"YYYY-MM"
+   to name the month whose estimate it replaces when it lands far from the usual day
+   (e.g. PGIM GHY pays its January distribution around Jan 7 instead of month-end). */
 function datesIn(h,y,m){
-  var dec=(PAYDATES[h.ticker]||[]).map(function(x){return parseISO(x.pay);}),res=[];
+  var raw=PAYDATES[h.ticker]||[],dec=raw.map(function(x){return parseISO(x.pay);}),res=[];
+  var ym=y+'-'+(m<9?'0':'')+(m+1);
   dec.forEach(function(d){if(d.getFullYear()===y&&d.getMonth()===m)res.push({d:d.getDate(),src:'dec'});});
   if(payMonths(h).indexOf(m+1)>=0){
     var e=ruleDate(h.ticker,y,m);
-    var covered=dec.some(function(d){return Math.abs(d-e.d)<=15*864e5;});
+    var covered=dec.some(function(d){return Math.abs(d-e.d)<=15*864e5;})||raw.some(function(x){return x.covers===ym;});
     if(!covered)res.push({d:e.d.getDate(),src:e.src});
   }
   return res;
