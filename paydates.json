@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "note": "Declared (announced) pay dates. Only add a date once the fund has formally declared it. Dates are YYYY-MM-DD. Amounts are reference only; the calendar always uses dashboard amounts.",
  "declared": {
   "AGNC": [
@@ -84,6 +84,18 @@
     "amt": 0.1625
    }
   ],
+  "BTO": [
+   {
+    "ex": "2026-12-11",
+    "pay": "2026-12-31",
+    "amt": 0.65
+   },
+   {
+    "ex": "2027-03-11",
+    "pay": "2027-03-31",
+    "amt": 0.715
+   }
+  ],
   "DFP": [
    {
     "ex": "2026-10-23",
@@ -154,6 +166,11 @@
    {
     "ex": "2026-11-13",
     "pay": "2026-11-30",
+    "amt": 0.1821
+   },
+   {
+    "ex": "2026-12-15",
+    "pay": "2026-12-31",
     "amt": 0.1821
    }
   ],
@@ -314,6 +331,13 @@
     "amt": 0.1279
    }
   ],
+  "PLD": [
+   {
+    "ex": "2026-12-16",
+    "pay": "2026-12-31",
+    "amt": 1.07
+   }
+  ],
   "PTY": [
    {
     "ex": "2026-10-13",
@@ -425,6 +449,13 @@
     "ex": "2026-12-17",
     "pay": "2026-12-30",
     "amt": 0.21
+   }
+  ],
+  "VICI": [
+   {
+    "ex": "2026-12-16",
+    "pay": "2027-01-07",
+    "amt": 0.46
    }
   ],
   "WES": [
