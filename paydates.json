@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "note": "Declared (announced) pay dates. Only add a date once the fund has formally declared it. Dates are YYYY-MM-DD. Amounts are reference only; the calendar always uses dashboard amounts.",
  "declared": {
   "AGNC": [
@@ -150,6 +150,16 @@
    {
     "ex": "2026-11-20",
     "pay": "2026-11-30",
+    "amt": 0.1314
+   },
+   {
+    "ex": "2026-12-23",
+    "pay": "2026-12-31",
+    "amt": 0.1314
+   },
+   {
+    "ex": "2027-01-22",
+    "pay": "2027-01-29",
     "amt": 0.1314
    }
   ],
