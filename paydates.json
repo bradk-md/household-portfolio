@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "note": "Declared (announced) pay dates. Only add a date once the fund has formally declared it. Dates are YYYY-MM-DD. Amounts are reference only; the calendar always uses dashboard amounts.",
  "declared": {
   "AGNC": [
@@ -477,6 +477,21 @@
     "ex": "2026-12-08",
     "pay": "2026-12-31",
     "amt": 0.165
+   },
+   {
+    "ex": "2027-01-12",
+    "pay": "2027-01-29",
+    "amt": 0.165
+   },
+   {
+    "ex": "2027-02-09",
+    "pay": "2027-02-26",
+    "amt": 0.165
+   },
+   {
+    "ex": "2027-03-09",
+    "pay": "2027-03-31",
+    "amt": 0.165
    }
   ],
   "UTG": [
@@ -493,6 +508,21 @@
    {
     "ex": "2026-12-17",
     "pay": "2026-12-30",
+    "amt": 0.21
+   },
+   {
+    "ex": "2026-12-31",
+    "pay": "2027-01-15",
+    "amt": 0.21
+   },
+   {
+    "ex": "2027-02-17",
+    "pay": "2027-02-26",
+    "amt": 0.21
+   },
+   {
+    "ex": "2027-03-18",
+    "pay": "2027-03-31",
     "amt": 0.21
    }
   ],
