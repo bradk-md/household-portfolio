@@ -206,7 +206,7 @@
     ],
     [
      "Capital One interest",
-     "$1,920",
+     "{CAPONE_INC}",
      "YES",
      "Ordinary interest income"
     ],
@@ -439,13 +439,6 @@
    ],
    "rows": [
     [
-     "URGENT",
-     "Zero-interest card — PAID",
-     "Personal cash",
-     "Completed Aug 21, 2026",
-     "Done"
-    ],
-    [
      "PLANNED",
      "Oracle MetLife — port coverage",
      "Oracle benefit",
@@ -454,31 +447,10 @@
     ],
     [
      "NOW",
-     "Complete SCHD +563sh remaining",
+     "Complete SCHD — {SCHD_STATUS}",
      "Lisa IRA",
-     "+$707/yr",
+     "+{SCHD_REMAINING_INC}/yr",
      "MM has funds ready"
-    ],
-    [
-     "NOW",
-     "Request Trustmark illustration",
-     "Insurance",
-     "Step toward +$3,787/yr",
-     "Call this week"
-    ],
-    [
-     "NOW",
-     "Cancel term life policy",
-     "Insurance",
-     "+$3,788/yr",
-     "No surrender penalty — call insurer"
-    ],
-    [
-     "JUN 24",
-     "Sell SCHE 50% (525sh) to income",
-     "Lisa IRA",
-     "+$493/yr",
-     "AFTER June 24 ex-div — collect distribution first"
     ],
     [
      "LATER",
@@ -486,13 +458,6 @@
      "Brad IRA dist.",
      "Saves $1,400/yr",
      "After Foundation Finance — no Brad IRA distribution in 2026"
-    ],
-    [
-     "Q4 2026",
-     "BIP to joint brokerage",
-     "Done — see Action Items",
-     "Tax character",
-     "Small ~$4K distribution — K-1 cleanup"
     ],
     [
      "JAN 2027",
@@ -646,11 +611,15 @@
   },
   {
    "type": "p",
+   "text": "Life insurance: Brad has an active Banner Life term policy with a $300,000 death benefit. It is separate from his Oracle coverage. Contact Banner Life to file a claim."
+  },
+  {
+   "type": "p",
    "text": "Cash accumulates in each account as dividends are paid. It does not get reinvested automatically — Brad manually redeploys dividends periodically. Contact Schwab and Fidelity to understand how to manage this going forward."
   },
   {
    "type": "p",
-   "text": "The Capital One savings principal ($60,000) should never be touched. Only the interest — approximately $1,800/yr — transfers to the joint brokerage account for reinvestment."
+   "text": "The Capital One savings principal ({CAPONE_BAL}) should never be touched. Only the interest — approximately {CAPONE_INC}/yr — transfers to the joint brokerage account for reinvestment."
   },
   {
    "type": "p",

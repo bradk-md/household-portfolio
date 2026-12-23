@@ -214,6 +214,12 @@ renderExposure(children);
 function renderNarrative(children) {
   if (!fs.existsSync('./narrative.json')) return;
   const nar = JSON.parse(fs.readFileSync('./narrative.json','utf8'));
+  const { liveTokens, fillTokens } = require('./lib.js');
+  const live = liveTokens(require('./lib.js').loadData());
+  for (const b of nar.blocks) {   // swap {TOKENS} for live dashboard figures
+    if (b.text) b.text = fillTokens(b.text, live);
+    if (b.rows) b.rows = b.rows.map(r => r.map(t => fillTokens(t, live)));
+  }
   children.push(new Paragraph({ children:[new TextRun({text:'',size:8})], spacing:{after:200}, pageBreakBefore:true }));
   for (const b of nar.blocks) {
     if (b.type === 'h1') children.push(h1(b.text, NAVY));

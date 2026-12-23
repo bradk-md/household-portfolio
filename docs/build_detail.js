@@ -2,7 +2,7 @@ const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, Alignm
         WidthType, ShadingType, BorderStyle, VerticalAlign } = require('docx');
 const fs = require('fs');
 const { loadData, computeSummary, fmtMoney, fmtShares, fmtPct, grow, posVal, posInc, posYield } = require('./lib.js');
-const { computeAllInIncome } = require('./lib.js');
+const { computeAllInIncome, liveTokens } = require('./lib.js');
 
 const data = loadData();
 const s = computeSummary(data);
@@ -38,13 +38,15 @@ const skipTickers = ['Cash','SWVXX','FDRXX'];
 children.push(h1('Pillar 1 Income Portfolio', TEAL));
 children.push(new Paragraph({ children: [new TextRun({ text: `${fmtMoney(s.p1Inc)}/yr · ${fmtMoney(s.p1Inc/12)}/mo · 6 accounts · ${fmtMoney(s.p1Val)} total assets`, size: 17, color: GRAY, font: 'Calibri' })], spacing: { after: 120 } }));
 
+const live = liveTokens(data);
+const divOf = t => (data.holdings.find(p => p.ticker === t) || { div: 0 }).div;
 const notesMap = {
   'O': 'Net lease REIT — monthly payer', 'PTY': 'PIMCO credit CEF — monthly', 'ET': 'Midstream energy MLP',
   'ARCC': 'BDC — middle market lending', 'SPG': 'Mall REIT — premier', 'IRM': 'Data/document storage REIT',
   'MAIN': 'BDC — LMM equity+debt', 'OKE': 'Natural gas pipeline', 'DLR': 'Data center REIT',
   'LADR': 'Commercial mortgage REIT', 'STAG': 'Industrial REIT — quarterly', 'IIPR': 'Cannabis REIT',
   'PBA': 'Canadian pipeline',
-  'UTF': 'Infrastructure CEF — monthly', 'BME': 'Healthcare sciences CEF', 'SCHD': '+563sh remaining pending — additional income when complete',
+  'UTF': 'Infrastructure CEF — monthly', 'BME': 'Healthcare sciences CEF', 'SCHD': `${live.SCHD_STATUS} · +${live.SCHD_REMAINING_INC}/yr when complete`,
   'PDO': 'PIMCO multi-sector CEF — monthly', 'WPC': 'Net lease REIT — diversified', 'VICI': 'Gaming & hospitality REIT',
   'DFP': 'Preferred securities CEF', 'PLD': 'Industrial REIT', 'SCHZ': 'Bond ETF — monthly',
   'BLOK': 'Blockchain ETF — annual Dec dist', 'DIS': 'Semi-annual payer', 'NLOP': 'Special distributions only',
@@ -55,7 +57,7 @@ const notesMap = {
   'UTG': 'Utility income CEF — monthly', 'BCX': 'Resources & commodities CEF',
   'GHY': 'Global high yield', 'JEPQ': 'Covered call Nasdaq ETF', 'PDI': 'PIMCO flagship — monthly',
   'EPD': 'Midstream MLP (K-1) — correctly placed in taxable', 'MDXBX': 'Maryland muni bond — tax-exempt interest',
-  'ORCL': "$0.50/qtr · Brad is Oracle employee", 'TPL': '$0.60/qtr',
+  'ORCL': `${fmtMoney(divOf('ORCL')/4,2)}/qtr · Brad is Oracle employee`, 'TPL': `${fmtMoney(divOf('TPL')/4,2)}/qtr`,
 };
 
 const acctOrder = [
@@ -132,7 +134,7 @@ const p3RoleMap = {
   'FDGRX': 'US large cap growth — active managed', 'VUG': 'US large cap growth — passive · 0.03% fee',
   'VTV': 'US large cap value — passive · 0.03% fee', 'SPDW': 'International developed large/mid · 46 countries',
   'SCHM': 'US mid cap passive', 'SCHA': 'US small cap — passive', 'SCHC': 'Intl small cap developed — FULLY KEPT',
-  'SCHE': 'Emerging markets — 50% sell after Jun 24 ex-div',
+  'SCHE': 'Emerging markets — passive',
 };
 const ltcWidths = [3000, 1300, 1600, 1300, 2160];
 for (const [acctKey, acctLabel] of [['Brad IRA (LTC)', 'Brad IRA'], ['Lisa IRA (LTC)', 'Lisa IRA']]) {
@@ -150,10 +152,16 @@ for (const [acctKey, acctLabel] of [['Brad IRA (LTC)', 'Brad IRA'], ['Lisa IRA (
 }
 
 children.push(spacer());
+const p3Held = data.holdings.filter(p => p.pillar === 3);
+const ltcGroups = { 'large cap': ['FDGRX','VUG','VTV'], 'small/mid': ['SCHA','SCHM'], 'intl': ['SPDW','SCHC'], 'EM': ['SCHE'] };
+const ltcAlloc = Object.entries(ltcGroups).map(([n, ts]) => [n, p3Held.filter(p => ts.includes(p.ticker)).reduce((t, p) => t + posVal(p), 0)]);
+const ltcOther = s.p3Val - ltcAlloc.reduce((t, a) => t + a[1], 0);
+if (ltcOther > 0.5) ltcAlloc.push(['other', ltcOther]);
+const ltcAllocText = ltcAlloc.map(([n, v]) => `${Math.round(v / s.p3Val * 100)}% ${n}`).join(' · ');
 const ltcTotWidths = [3300, 1700, 2160, 2200];
 children.push(table(ltcTotWidths, [
   headerRow(['LTC TOTAL', 'Value', '% of LTC', 'Allocation'], ltcTotWidths),
-  dataRow(['All 8 positions · Brad IRA + Lisa IRA', fmtMoney(s.p3Val), '100%', '24% large cap · 36% small/mid · 30% intl · 9% EM'], ltcTotWidths, [{bold:true,fill:LIGHT},{bold:true,fill:LIGHT},{bold:true,fill:LIGHT},{fill:LIGHT,size:15}]),
+  dataRow([`All ${p3Held.length} positions · Brad IRA + Lisa IRA`, fmtMoney(s.p3Val), '100%', ltcAllocText], ltcTotWidths, [{bold:true,fill:LIGHT},{bold:true,fill:LIGHT},{bold:true,fill:LIGHT},{fill:LIGHT,size:15}]),
 ]));
 
 children.push(new Paragraph({ children: [new TextRun({ text: 'LTC growth projections — three scenarios', bold: true, size: 19, color: NAVY, font: 'Calibri' })], spacing: { before: 160, after: 60 } }));
@@ -164,7 +172,7 @@ lgRows.push(dataRow(['Average — 8.5%/yr', fmtMoney(s.p3Val), fmtMoney(grow(s.p
 lgRows.push(dataRow(['Above avg — 10.7%/yr', fmtMoney(s.p3Val), fmtMoney(grow(s.p3Val,0.107,5)), fmtMoney(grow(s.p3Val,0.107,10)), `${fmtMoney(grow(s.p3Val,0.107,15))} · Worst case covered`], lgWidths));
 children.push(table(lgWidths, lgRows));
 children.push(new Paragraph({ children: [new TextRun({ text: `LTC cost benchmarks: ~$100K/yr national median nursing home. One person average (2.5 yrs = $250K) covered TODAY. Both people average (4 yrs = $400K) covered by Year 2. Both people extended (8 yrs = $800K) covered at Year 10 average case.`, size: 15, italics: true, color: GRAY, font: 'Calibri' })], spacing: { before: 100, after: 80 } }));
-children.push(new Paragraph({ children: [new TextRun({ text: `Pending: SCHE — sell 50% after June 24 ex-div and redeploy to income (+$2,136/yr). SCHC — FULLY KEPT in LTC (confirmed decision — provides unique intl small cap exposure).`, size: 15, italics: true, color: GRAY, font: 'Calibri' })], spacing: { after: 80 } }));
+children.push(new Paragraph({ children: [new TextRun({ text: `SCHC — FULLY KEPT in LTC (confirmed decision — provides unique intl small cap exposure).`, size: 15, italics: true, color: GRAY, font: 'Calibri' })], spacing: { after: 80 } }));
 children.push(new Paragraph({ children: [new TextRun({ text: `${s.asOf} · Prices from Schwab & Fidelity · Dividend rates verified · Not financial advice`, size: 14, color: GRAY, font: 'Calibri' })] }));
 
 const doc = new Document({

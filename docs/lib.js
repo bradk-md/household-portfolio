@@ -92,3 +92,33 @@ function computeAllInIncome(data) {
   return { p2Inc, p3Inc, p2p3Inc: p2Inc + p3Inc };
 }
 module.exports.computeAllInIncome = computeAllInIncome;
+
+// Live figures for typed text (Dec 23 2026). Use {TOKEN} in narrative.json, or liveTokens(data).TOKEN in a builder.
+// Everything comes from the dashboard; only the SCHD target is set by hand (action_items.json -> _dynamic.SCHD_target).
+function liveTokens(data) {
+  const path = require('path');
+  const s = computeSummary(data);
+  const A = JSON.parse(fs.readFileSync(path.join(__dirname, 'action_items.json'), 'utf8'));
+  const target = (A._dynamic || {}).SCHD_target;
+  if (!target) throw new Error('SCHD_target missing from action_items.json');
+  const schd = data.holdings.filter(p => p.ticker === 'SCHD');
+  const have = schd.reduce((t, p) => t + p.shares, 0);
+  const left = Math.max(0, target - have);
+  const div = schd.length ? schd[0].div : 0;
+  return {
+    SCHD_REMAINING: fmtShares(left),
+    SCHD_TARGET: fmtShares(target),
+    SCHD_STATUS: left > 0 ? `${fmtShares(left)}sh left to ${fmtShares(target)} target` : `${fmtShares(target)}sh target reached`,
+    SCHD_REMAINING_INC: fmtMoney(left * div),
+    CAPONE_BAL: fmtMoney(s.capOne.balance),
+    CAPONE_INC: fmtMoney(s.capOneInc),
+  };
+}
+function fillTokens(text, tokens) {
+  return String(text).replace(/\{([A-Z][A-Z0-9_]+)\}/g, (m, k) => {
+    if (!(k in tokens)) throw new Error('Unknown live token ' + m);
+    return tokens[k];
+  });
+}
+module.exports.liveTokens = liveTokens;
+module.exports.fillTokens = fillTokens;
