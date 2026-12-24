@@ -1,17 +1,23 @@
 {
  "updated": "2026-12-24",
- "note": "Declared (announced) pay dates. Only add a date once the fund has formally declared it. Dates are YYYY-MM-DD. Amounts are reference only; the calendar always uses dashboard amounts.",
+ "note": "Declared (announced) pay dates. Only add a date once the fund has formally declared it. Dates are YYYY-MM-DD. The calendar pays amt x shares for declared entries, so amt must be the exact declared US$ amount. ref:true = amt is only for reference (an estimate, or not in US$); the dashboard amount is used. special:true = one-time payment: shown as one-time, added on top of the regular payment. held = shares owned at the ex-date by account; after adding dates at each refresh, run docs/cutoff_shares.py to fill it in.",
  "declared": {
   "AGNC": [
    {
     "ex": "2026-10-30",
     "pay": "2026-11-10",
-    "amt": 0.12
+    "amt": 0.12,
+    "held": {
+     "Brad Roth IRA": 1640
+    }
    },
    {
     "ex": "2026-11-30",
     "pay": "2026-12-09",
-    "amt": 0.12
+    "amt": 0.12,
+    "held": {
+     "Brad Roth IRA": 1640
+    }
    },
    {
     "ex": "2026-12-31",
@@ -23,31 +29,50 @@
    {
     "ex": "2026-12-15",
     "pay": "2026-12-29",
-    "amt": 0.48
+    "amt": 0.48,
+    "held": {
+     "Brad IRA": 1250
+    }
    }
   ],
   "BAM": [
    {
     "ex": "2026-11-30",
     "pay": "2026-12-31",
-    "amt": 0.5025
+    "amt": 0.5025,
+    "held": {
+     "Brad Roth IRA": 40
+    }
    }
   ],
   "BCX": [
    {
     "ex": "2026-10-15",
     "pay": "2026-10-30",
-    "amt": 0.0697
+    "amt": 0.0697,
+    "held": {
+     "Brad Roth IRA": 985,
+     "Lisa IRA": 115
+    }
    },
    {
     "ex": "2026-11-13",
     "pay": "2026-11-30",
-    "amt": 0.0697
+    "amt": 0.0697,
+    "held": {
+     "Brad Roth IRA": 985,
+     "Lisa IRA": 160
+    },
+    "note": "Shares changed around the ex-date and the trade date is unconfirmed; lower count used"
    },
    {
     "ex": "2026-12-11",
     "pay": "2026-12-22",
-    "amt": 0.0697
+    "amt": 0.0697,
+    "held": {
+     "Brad Roth IRA": 985,
+     "Lisa IRA": 300
+    }
    },
    {
     "ex": "2027-01-15",
@@ -69,17 +94,36 @@
    {
     "ex": "2026-10-15",
     "pay": "2026-10-30",
-    "amt": 0.2621
+    "amt": 0.2621,
+    "held": {
+     "Lisa IRA": 1000
+    }
    },
    {
     "ex": "2026-11-13",
     "pay": "2026-11-30",
-    "amt": 0.2621
+    "amt": 0.2621,
+    "held": {
+     "Lisa IRA": 1000
+    }
    },
    {
     "ex": "2026-12-11",
     "pay": "2026-12-22",
-    "amt": 0.2621
+    "amt": 0.2621,
+    "held": {
+     "Lisa IRA": 1086
+    }
+   },
+   {
+    "ex": "2026-12-04",
+    "pay": "2027-01-13",
+    "amt": 0.9131,
+    "special": true,
+    "note": "Paid mostly in shares unless cash is elected (cash capped at 20% of the total); election cut-off 2026-12-29",
+    "held": {
+     "Lisa IRA": 1000
+    }
    },
    {
     "ex": "2027-01-15",
@@ -101,17 +145,36 @@
    {
     "ex": "2026-10-15",
     "pay": "2026-10-30",
-    "amt": 0.1625
+    "amt": 0.1625,
+    "held": {
+     "Brad Roth IRA": 925
+    }
    },
    {
     "ex": "2026-11-13",
     "pay": "2026-11-30",
-    "amt": 0.1625
+    "amt": 0.1625,
+    "held": {
+     "Brad Roth IRA": 925
+    }
    },
    {
     "ex": "2026-12-11",
     "pay": "2026-12-22",
-    "amt": 0.1625
+    "amt": 0.1625,
+    "held": {
+     "Brad Roth IRA": 925
+    }
+   },
+   {
+    "ex": "2026-12-04",
+    "pay": "2027-01-13",
+    "amt": 0.8438,
+    "special": true,
+    "note": "Paid mostly in shares unless cash is elected (cash capped at 20% of the total); election cut-off 2026-12-29",
+    "held": {
+     "Brad Roth IRA": 925
+    }
    },
    {
     "ex": "2027-01-15",
@@ -133,7 +196,10 @@
    {
     "ex": "2026-12-11",
     "pay": "2026-12-31",
-    "amt": 0.65
+    "amt": 0.65,
+    "held": {
+     "Brad Roth IRA": 516
+    }
    },
    {
     "ex": "2027-03-11",
@@ -145,17 +211,35 @@
    {
     "ex": "2026-10-23",
     "pay": "2026-10-30",
-    "amt": 0.1314
+    "amt": 0.1314,
+    "held": {
+     "Lisa IRA": 1100
+    }
    },
    {
     "ex": "2026-11-20",
     "pay": "2026-11-30",
-    "amt": 0.1314
+    "amt": 0.1314,
+    "held": {
+     "Lisa IRA": 1100
+    }
    },
    {
     "ex": "2026-12-23",
     "pay": "2026-12-31",
-    "amt": 0.1314
+    "amt": 0.1314,
+    "held": {
+     "Lisa IRA": 1100
+    }
+   },
+   {
+    "ex": "2026-12-23",
+    "pay": "2026-12-31",
+    "amt": 0.01,
+    "special": true,
+    "held": {
+     "Lisa IRA": 1100
+    }
    },
    {
     "ex": "2027-01-22",
@@ -167,7 +251,10 @@
    {
     "ex": "2026-12-16",
     "pay": "2027-01-22",
-    "amt": 1.0
+    "amt": 1.0,
+    "held": {
+     "Lisa IRA": 25
+    }
    },
    {
     "ex": "2027-06-11",
@@ -179,21 +266,31 @@
    {
     "ex": "2026-12-15",
     "pay": "2027-01-15",
-    "amt": 1.22
+    "amt": 1.22,
+    "held": {
+     "Brad IRA": 150
+    }
    }
   ],
   "EPD": [
    {
     "ex": "2026-10-30",
     "pay": "2026-11-13",
-    "amt": 0.56
+    "amt": 0.56,
+    "held": {
+     "Joint": 405
+    },
+    "note": "Shares changed around the ex-date and the trade date is unconfirmed; lower count used"
    }
   ],
   "ET": [
    {
     "ex": "2026-11-06",
     "pay": "2026-11-19",
-    "amt": 0.3425
+    "amt": 0.3425,
+    "held": {
+     "Brad IRA": 1980
+    }
    }
   ],
   "FDGRX": [
@@ -201,30 +298,43 @@
     "ex": "2026-12-28",
     "pay": "2026-12-29",
     "amt": 5.649,
-    "note": "Date set by Fidelity; amount is its 10/31/2026 estimate"
+    "note": "Date set by Fidelity; amount is its 10/31/2026 estimate",
+    "ref": true
    }
   ],
   "GHY": [
    {
     "ex": "2026-10-15",
     "pay": "2026-10-30",
-    "amt": 0.105
+    "amt": 0.105,
+    "held": {
+     "Lisa HSA": 1640
+    }
    },
    {
     "ex": "2026-11-12",
     "pay": "2026-11-30",
-    "amt": 0.105
+    "amt": 0.105,
+    "held": {
+     "Lisa HSA": 1640
+    }
    },
    {
     "ex": "2026-12-10",
     "pay": "2026-12-31",
-    "amt": 0.105
+    "amt": 0.105,
+    "held": {
+     "Lisa HSA": 1640
+    }
    },
    {
     "ex": "2026-12-24",
     "pay": "2027-01-07",
     "amt": 0.105,
-    "covers": "2027-01"
+    "covers": "2027-01",
+    "held": {
+     "Lisa HSA": 1640
+    }
    },
    {
     "ex": "2027-02-11",
@@ -236,17 +346,26 @@
    {
     "ex": "2026-10-15",
     "pay": "2026-10-30",
-    "amt": 0.1821
+    "amt": 0.1821,
+    "held": {
+     "Brad Roth IRA": 1300
+    }
    },
    {
     "ex": "2026-11-13",
     "pay": "2026-11-30",
-    "amt": 0.1821
+    "amt": 0.1821,
+    "held": {
+     "Brad Roth IRA": 1300
+    }
    },
    {
     "ex": "2026-12-15",
     "pay": "2026-12-31",
-    "amt": 0.1821
+    "amt": 0.1821,
+    "held": {
+     "Brad Roth IRA": 1300
+    }
    }
   ],
   "IIPR": [
@@ -260,65 +379,98 @@
    {
     "ex": "2026-12-15",
     "pay": "2027-01-06",
-    "amt": 0.993
+    "amt": 0.993,
+    "held": {
+     "Brad IRA": 450
+    }
    }
   ],
   "JEPI": [
    {
     "ex": "2026-11-02",
     "pay": "2026-11-04",
-    "amt": 0.34683
+    "amt": 0.34683,
+    "held": {
+     "Brad Roth IRA": 295
+    }
    },
    {
     "ex": "2026-12-01",
     "pay": "2026-12-03",
-    "amt": 0.37
+    "amt": 0.4091,
+    "held": {
+     "Brad Roth IRA": 295
+    }
    }
   ],
   "JEPQ": [
    {
     "ex": "2026-11-02",
     "pay": "2026-11-04",
-    "amt": 0.5392
+    "amt": 0.5392,
+    "held": {
+     "Lisa HSA": 236
+    }
    },
    {
     "ex": "2026-12-01",
     "pay": "2026-12-03",
-    "amt": 0.64041
+    "amt": 0.64041,
+    "held": {
+     "Lisa HSA": 245
+    }
    }
   ],
   "JPC": [
    {
     "ex": "2026-10-15",
     "pay": "2026-11-02",
-    "amt": 0.0625
+    "amt": 0.0625,
+    "held": {
+     "Brad Roth IRA": 2743
+    }
    },
    {
     "ex": "2026-11-13",
     "pay": "2026-12-01",
-    "amt": 0.0625
+    "amt": 0.0625,
+    "held": {
+     "Brad Roth IRA": 2743
+    }
    },
    {
     "ex": "2026-12-15",
     "pay": "2026-12-31",
-    "amt": 0.0625
+    "amt": 0.0625,
+    "held": {
+     "Brad Roth IRA": 2743
+    }
    }
   ],
   "JRI": [
    {
     "ex": "2026-10-15",
     "pay": "2026-11-02",
-    "amt": 0.1335
+    "amt": 0.1335,
+    "held": {
+     "Brad Roth IRA": 1005
+    }
    },
    {
     "ex": "2026-11-13",
     "pay": "2026-12-01",
-    "amt": 0.1335
+    "amt": 0.1335,
+    "held": {
+     "Brad Roth IRA": 1005
+    }
    },
    {
     "ex": "2026-12-15",
     "pay": "2026-12-31",
-    "amt": 0.1335
+    "amt": 0.1335,
+    "held": {
+     "Brad Roth IRA": 1005
+    }
    }
   ],
   "LADR": [
@@ -332,12 +484,27 @@
    {
     "ex": "2026-11-06",
     "pay": "2026-11-13",
-    "amt": 0.265
+    "amt": 0.265,
+    "held": {
+     "Brad IRA": 435
+    }
    },
    {
     "ex": "2026-12-08",
     "pay": "2026-12-15",
-    "amt": 0.265
+    "amt": 0.265,
+    "held": {
+     "Brad IRA": 435
+    }
+   },
+   {
+    "ex": "2026-12-18",
+    "pay": "2026-12-28",
+    "amt": 0.3,
+    "special": true,
+    "held": {
+     "Brad IRA": 435
+    }
    },
    {
     "ex": "2027-01-08",
@@ -359,12 +526,18 @@
    {
     "ex": "2026-10-30",
     "pay": "2026-11-13",
-    "amt": 0.2715
+    "amt": 0.2715,
+    "held": {
+     "Brad IRA": 1680
+    }
    },
    {
     "ex": "2026-11-30",
     "pay": "2026-12-15",
-    "amt": 0.274
+    "amt": 0.274,
+    "held": {
+     "Brad IRA": 1680
+    }
    },
    {
     "ex": "2026-12-31",
@@ -376,7 +549,10 @@
    {
     "ex": "2026-11-02",
     "pay": "2026-11-16",
-    "amt": 1.07
+    "amt": 1.07,
+    "held": {
+     "Brad IRA": 250
+    }
    }
   ],
   "ORCL": [
@@ -390,107 +566,167 @@
    {
     "ex": "2026-12-15",
     "pay": "2026-12-31",
-    "amt": 0.735
+    "amt": 0.735,
+    "ref": true,
+    "note": "Declared in Canadian dollars",
+    "held": {
+     "Brad IRA": 275
+    }
    }
   ],
   "PDI": [
    {
     "ex": "2026-10-13",
     "pay": "2026-11-02",
-    "amt": 0.2205
+    "amt": 0.2205,
+    "held": {
+     "Brad HSA": 357,
+     "Lisa HSA": 956
+    }
    },
    {
     "ex": "2026-11-13",
     "pay": "2026-12-01",
-    "amt": 0.2205
+    "amt": 0.2205,
+    "held": {
+     "Brad HSA": 357,
+     "Lisa HSA": 957
+    },
+    "note": "Shares changed around the ex-date and the trade date is unconfirmed; lower count used"
    },
    {
     "ex": "2026-12-11",
     "pay": "2027-01-04",
-    "amt": 0.2205
+    "amt": 0.2205,
+    "held": {
+     "Brad HSA": 368,
+     "Lisa HSA": 984
+    }
    }
   ],
   "PDO": [
    {
     "ex": "2026-10-13",
     "pay": "2026-11-02",
-    "amt": 0.1279
+    "amt": 0.1279,
+    "held": {
+     "Brad Roth IRA": 1322,
+     "Lisa IRA": 1500
+    }
    },
    {
     "ex": "2026-11-13",
     "pay": "2026-12-01",
-    "amt": 0.1279
+    "amt": 0.1279,
+    "held": {
+     "Brad Roth IRA": 1322,
+     "Lisa IRA": 1500
+    }
    },
    {
     "ex": "2026-12-11",
     "pay": "2027-01-04",
-    "amt": 0.1279
+    "amt": 0.1279,
+    "held": {
+     "Brad Roth IRA": 1322,
+     "Lisa IRA": 1500
+    }
    }
   ],
   "PFFA": [
    {
     "ex": "2026-12-21",
     "pay": "2026-12-28",
-    "amt": 0.1725
+    "amt": 0.1725,
+    "held": {
+     "Brad Roth IRA": 1507
+    }
    }
   ],
   "PLD": [
    {
     "ex": "2026-12-16",
     "pay": "2026-12-31",
-    "amt": 1.07
+    "amt": 1.07,
+    "held": {
+     "Lisa IRA": 230
+    }
    }
   ],
   "PTY": [
    {
     "ex": "2026-10-13",
     "pay": "2026-11-02",
-    "amt": 0.1188
+    "amt": 0.1188,
+    "held": {
+     "Brad IRA": 2720
+    }
    },
    {
     "ex": "2026-11-13",
     "pay": "2026-12-01",
-    "amt": 0.1188
+    "amt": 0.1188,
+    "held": {
+     "Brad IRA": 2720
+    }
    },
    {
     "ex": "2026-12-11",
     "pay": "2027-01-04",
-    "amt": 0.1188
+    "amt": 0.1188,
+    "held": {
+     "Brad IRA": 2720
+    }
    }
   ],
   "SCHC": [
    {
     "ex": "2026-12-10",
     "pay": "2026-12-15",
-    "amt": 1.1862
+    "amt": 1.1862,
+    "held": {
+     "Lisa IRA (LTC)": 452.3088
+    }
    }
   ],
   "SCHD": [
    {
     "ex": "2026-12-09",
     "pay": "2026-12-14",
-    "amt": 0.2798
+    "amt": 0.2798,
+    "held": {
+     "Lisa IRA": 3310
+    }
    }
   ],
   "SCHE": [
    {
     "ex": "2026-12-10",
     "pay": "2026-12-15",
-    "amt": 0.5693
+    "amt": 0.5693,
+    "held": {
+     "Lisa IRA (LTC)": 525
+    }
    }
   ],
   "SPDW": [
    {
     "ex": "2026-12-21",
     "pay": "2026-12-28",
-    "amt": 0.545263
+    "amt": 0.545263,
+    "held": {
+     "Brad IRA (LTC)": 1896
+    }
    }
   ],
   "SPG": [
    {
     "ex": "2026-12-10",
     "pay": "2026-12-31",
-    "amt": 2.3
+    "amt": 2.3,
+    "held": {
+     "Brad IRA": 210
+    }
    }
   ],
   "STAG": [
@@ -504,12 +740,18 @@
    {
     "ex": "2026-10-23",
     "pay": "2026-10-30",
-    "amt": 0.17
+    "amt": 0.17,
+    "held": {
+     "Brad Roth IRA": 1113
+    }
    },
    {
     "ex": "2026-11-20",
     "pay": "2026-11-30",
-    "amt": 0.16
+    "amt": 0.16,
+    "held": {
+     "Brad Roth IRA": 1113
+    }
    },
    {
     "ex": "2026-12-31",
@@ -521,12 +763,18 @@
    {
     "ex": "2026-10-23",
     "pay": "2026-10-30",
-    "amt": 0.11
+    "amt": 0.11,
+    "held": {
+     "Lisa IRA": 950
+    }
    },
    {
     "ex": "2026-11-20",
     "pay": "2026-11-30",
-    "amt": 0.11
+    "amt": 0.11,
+    "held": {
+     "Lisa IRA": 950
+    }
    },
    {
     "ex": "2026-12-31",
@@ -538,24 +786,36 @@
    {
     "ex": "2026-12-01",
     "pay": "2026-12-15",
-    "amt": 0.6
+    "amt": 0.6,
+    "held": {
+     "Joint": 12
+    }
    }
   ],
   "UTF": [
    {
     "ex": "2026-10-13",
     "pay": "2026-10-30",
-    "amt": 0.165
+    "amt": 0.165,
+    "held": {
+     "Lisa IRA": 2580
+    }
    },
    {
     "ex": "2026-11-10",
     "pay": "2026-11-30",
-    "amt": 0.165
+    "amt": 0.165,
+    "held": {
+     "Lisa IRA": 2580
+    }
    },
    {
     "ex": "2026-12-08",
     "pay": "2026-12-31",
-    "amt": 0.165
+    "amt": 0.165,
+    "held": {
+     "Lisa IRA": 2580
+    }
    },
    {
     "ex": "2027-01-12",
@@ -577,17 +837,27 @@
    {
     "ex": "2026-10-19",
     "pay": "2026-10-30",
-    "amt": 0.21
+    "amt": 0.21,
+    "held": {
+     "Brad Roth IRA": 470
+    }
    },
    {
     "ex": "2026-11-17",
     "pay": "2026-11-30",
-    "amt": 0.21
+    "amt": 0.21,
+    "held": {
+     "Brad Roth IRA": 561
+    },
+    "note": "Shares changed around the ex-date and the trade date is unconfirmed; lower count used"
    },
    {
     "ex": "2026-12-17",
     "pay": "2026-12-30",
-    "amt": 0.21
+    "amt": 0.21,
+    "held": {
+     "Brad Roth IRA": 620
+    }
    },
    {
     "ex": "2026-12-31",
@@ -609,28 +879,40 @@
    {
     "ex": "2026-12-16",
     "pay": "2027-01-07",
-    "amt": 0.46
+    "amt": 0.46,
+    "held": {
+     "Lisa IRA": 875
+    }
    }
   ],
   "VTV": [
    {
     "ex": "2026-12-22",
     "pay": "2026-12-24",
-    "amt": 1.0928
+    "amt": 1.0928,
+    "held": {
+     "Brad IRA (LTC)": 100
+    }
    }
   ],
   "VUG": [
    {
     "ex": "2026-12-22",
     "pay": "2026-12-24",
-    "amt": 0.1173
+    "amt": 0.1173,
+    "held": {
+     "Brad IRA (LTC)": 309
+    }
    }
   ],
   "WES": [
    {
     "ex": "2026-11-02",
     "pay": "2026-11-13",
-    "amt": 0.93
+    "amt": 0.93,
+    "held": {
+     "Joint": 50
+    }
    }
   ],
   "WPC": [
