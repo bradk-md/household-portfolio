@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "note": "Declared (announced) pay dates. Only add a date once the fund has formally declared it. Dates are YYYY-MM-DD. Amounts are reference only; the calendar always uses dashboard amounts.",
  "declared": {
   "AGNC": [
@@ -458,11 +458,32 @@
     "amt": 0.1188
    }
   ],
+  "SCHC": [
+   {
+    "ex": "2026-12-10",
+    "pay": "2026-12-15",
+    "amt": 1.1862
+   }
+  ],
   "SCHD": [
    {
     "ex": "2026-12-09",
     "pay": "2026-12-14",
     "amt": 0.2798
+   }
+  ],
+  "SCHE": [
+   {
+    "ex": "2026-12-10",
+    "pay": "2026-12-15",
+    "amt": 0.5693
+   }
+  ],
+  "SPDW": [
+   {
+    "ex": "2026-12-21",
+    "pay": "2026-12-28",
+    "amt": 0.545263
    }
   ],
   "SPG": [

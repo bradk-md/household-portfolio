@@ -180,6 +180,16 @@ function ruleDate(t,y,m){
   return {d:d,src:src};
 }
 function payMonths(h){if(MONTHS_OVERRIDE[h.ticker])return MONTHS_OVERRIDE[h.ticker];if(h.freq==='M')return [1,2,3,4,5,6,7,8,9,10,11,12];if(h.freq==='Q')return [3,6,9,12];if(h.freq==='SA')return [6,12];if(h.freq==='A')return [12];return [];}
+/* Uneven semi-annual payers save h.pmts=[previous,latest]. The next undeclared payment is estimated from the
+   previous one (same season last year). For a declared date, use whichever saved payment matches the declared
+   amount (within 1%); the dollar amount still comes from the dashboard. */
+function declaredPayment(h,decAmt){
+  if(decAmt>0&&h.pmts&&h.pmts.length){
+    var best=h.pmts.reduce(function(a,b){return Math.abs(b-decAmt)<Math.abs(a-decAmt)?b:a;});
+    if(Math.abs(best-decAmt)<=0.01*decAmt)return best*h.shares;
+  }
+  return perPayment(h);
+}
 function perPayment(h){if(h.pmts&&h.pmts.length)return h.pmts[0]*h.shares;var ppy=PPY[h.freq]||0;return ppy?(h.div/ppy)*h.shares:0;}
 /* Pay days for holding h inside month (y,m). A declared date always wins. The month's estimate is dropped
    when a declared date for the same ticker sits within 15 days of it (that payment is already known,
@@ -189,7 +199,7 @@ function perPayment(h){if(h.pmts&&h.pmts.length)return h.pmts[0]*h.shares;var pp
 function datesIn(h,y,m){
   var raw=PAYDATES[h.ticker]||[],dec=raw.map(function(x){return parseISO(x.pay);}),res=[];
   var ym=y+'-'+(m<9?'0':'')+(m+1);
-  dec.forEach(function(d){if(d.getFullYear()===y&&d.getMonth()===m)res.push({d:d.getDate(),src:'dec'});});
+  dec.forEach(function(d,i){if(d.getFullYear()===y&&d.getMonth()===m)res.push({d:d.getDate(),src:'dec',amt:raw[i].amt});});
   if(payMonths(h).indexOf(m+1)>=0){
     var e=ruleDate(h.ticker,y,m);
     var covered=dec.some(function(d){return Math.abs(d-e.d)<=15*864e5;})||raw.some(function(x){return x.covers===ym;});
@@ -204,9 +214,8 @@ function eventsFor(y,m){
     if(!h.freq||h.freq==='-'||!(h.div>0))continue;
     if(mode==='p1'&&h.pillar!==1)continue;
     if(!passes(h.acct))continue;
-    var amt=perPayment(h);if(!(amt>0))continue;
     var ds=datesIn(h,y,m);
-    for(var j=0;j<ds.length;j++){var d=ds[j].d;(out[d]=out[d]||[]).push({t:h.ticker,a:h.acct,p:h.pillar||1,amt:amt,s:ds[j].src});}
+    for(var j=0;j<ds.length;j++){var d=ds[j].d,amt=ds[j].src==='dec'?declaredPayment(h,ds[j].amt):perPayment(h);if(!(amt>0))continue;(out[d]=out[d]||[]).push({t:h.ticker,a:h.acct,p:h.pillar||1,amt:amt,s:ds[j].src});}
   }
   var cap=DATA&&DATA.capOne;
   if(cap&&passes('Capital One')){var capMo=(cap.balance||0)*(cap.apy||0)/12;if(capMo>0)(out[dim]=out[dim]||[]).push({t:'Cap One interest',a:'Capital One',p:0,amt:capMo,s:'cap'});}
