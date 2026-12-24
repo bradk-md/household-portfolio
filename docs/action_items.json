@@ -22,7 +22,7 @@
     {
      "status": "🟡 Pending",
      "action": "Buy SCHD to complete target 3,520sh — {SCHD_REMAINING}sh remaining",
-     "notes": "Lisa IRA · fund from recurring Lisa IRA dividends (~$1.8K/mo) · ETF (no premium/discount), buy any day · +$19.59/mo when the last 210sh are done",
+     "notes": "Lisa IRA · fund from recurring Lisa IRA dividends (~$1.8K/mo) · ETF (no premium/discount), buy any day · +{SCHD_REMAINING_MO}/mo when the last {SCHD_REMAINING}sh are done",
      "date": "Ongoing — from dividends"
     },
     {
@@ -30,8 +30,8 @@
     },
     {
      "status": "🟡 Pending",
-     "action": "Brad IRA — build NNN toward 500sh (110sh started Dec 8) — 390sh remaining (~$15.7K)",
-     "notes": "Next: direct 401k→Traditional IRA transfer (GPool, P2; no tax, not a conversion) · then trim FDGRX after its year-end distribution (VUG: 309sh left) · finishing adds ≈ +$80.60/mo → ≈ $7,469.89/mo (≈ $7,489.48 with SCHD) · SWVXX cash stays untouched · no rush",
+     "action": "Brad IRA — build NNN toward {NNN_TARGET}sh ({NNN_HELD}sh held; started Dec 8) — {NNN_REMAINING}sh remaining (~{NNN_REMAINING_COST})",
+     "notes": "Next: direct 401k→Traditional IRA transfer (GPool, P2; no tax, not a conversion) · then trim FDGRX after its year-end distribution (VUG: {VUG_SHARES}sh left) · finishing adds ≈ +{NNN_REMAINING_MO}/mo → ≈ {MONTHLY_AFTER_NNN}/mo (≈ {MONTHLY_AFTER_BOTH} with SCHD) · SWVXX cash stays untouched · no rush",
      "date": "In steps — no rush"
     },
     {
@@ -48,8 +48,8 @@
     },
     {
      "status": "🟠 Planned",
-     "action": "Later options: more UTF (cap ≈ 4% of portfolio) and BME in Lisa IRA via further SCHA trims (hold SCHA ≥ ~$75–80K; ~2,565sh now); optional OKE (~$15K) and JEPI (~$10K) in Brad IRA",
-     "notes": "Dashboard monthly total (Dec 23): $7,389.29 · finishing NNN and SCHD ≈ $7,489.48 · ~$511/mo gap to $8,000 · rest from reinvested Roth dividends, organic growth, Sep 2027 RSU vest",
+     "action": "Later options: more UTF (cap ≈ 4% of portfolio) and BME in Lisa IRA via further SCHA trims (hold SCHA ≥ ~$75–80K; {SCHA_SHARES}sh now); optional OKE (~$15K) and JEPI (~$10K) in Brad IRA",
+     "notes": "Dashboard monthly total ({AS_OF}): {MONTHLY_TOTAL} · finishing NNN and SCHD ≈ {MONTHLY_AFTER_BOTH} · ~{INCOME_GAP}/mo gap to {INCOME_TARGET} · rest from reinvested Roth dividends, organic growth, Sep 2027 RSU vest",
      "date": "2027"
     }
    ]
@@ -598,7 +598,7 @@
  ],
  "debtLine": "Remaining debt: $217,502.76  ·  Next priority: Foundation Finance ($14,565 @ 0%) — due in full May 2027",
  "_dynamic": {
-  "SCHD_target": 3520,
+  "SCHD_target": 3520, "NNN_target": 500, "INCOME_target": 8000,
   "BCX_target": 250,
   "BCX_target_acct": "Lisa IRA",
   "THW_target": 1400

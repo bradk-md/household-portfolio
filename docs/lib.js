@@ -94,7 +94,7 @@ function computeAllInIncome(data) {
 module.exports.computeAllInIncome = computeAllInIncome;
 
 // Live figures for typed text (Dec 23 2026). Use {TOKEN} in narrative.json, or liveTokens(data).TOKEN in a builder.
-// Everything comes from the dashboard; only the SCHD target is set by hand (action_items.json -> _dynamic.SCHD_target).
+// Everything comes from the dashboard; only the share and income targets are set by hand (action_items.json -> _dynamic).
 function liveTokens(data) {
   const path = require('path');
   const s = computeSummary(data);
@@ -105,11 +105,33 @@ function liveTokens(data) {
   const have = schd.reduce((t, p) => t + p.shares, 0);
   const left = Math.max(0, target - have);
   const div = schd.length ? schd[0].div : 0;
+  const dyn = A._dynamic;
+  if (!dyn.NNN_target || !dyn.INCOME_target) throw new Error('NNN_target or INCOME_target missing from action_items.json');
+  const sh = (t, acct) => data.holdings.filter(p => p.ticker === t && (!acct || p.acct === acct)).reduce((x, p) => x + p.shares, 0);
+  const nnn = data.holdings.find(p => p.ticker === 'NNN') || { price: 0, div: 0 };
+  const nnnLeft = Math.max(0, dyn.NNN_target - sh('NNN'));
+  const nnnMo = nnnLeft * nnn.div / 12, schdMo = left * div / 12;
   return {
     SCHD_REMAINING: fmtShares(left),
     SCHD_TARGET: fmtShares(target),
     SCHD_STATUS: left > 0 ? `${fmtShares(left)}sh left to ${fmtShares(target)} target` : `${fmtShares(target)}sh target reached`,
     SCHD_REMAINING_INC: fmtMoney(left * div),
+    SCHD_REMAINING_MO: fmtMoney(schdMo, 2),
+    BCX_REMAINING: fmtShares(Math.max(0, (dyn.BCX_target || 0) - sh('BCX', dyn.BCX_target_acct || 'Lisa IRA'))),
+    THW_REMAINING: fmtShares(Math.max(0, (dyn.THW_target || 0) - sh('THW'))),
+    NNN_HELD: fmtShares(sh('NNN')),
+    NNN_TARGET: fmtShares(dyn.NNN_target),
+    NNN_REMAINING: fmtShares(nnnLeft),
+    NNN_REMAINING_COST: '$' + (nnnLeft * nnn.price / 1000).toFixed(1) + 'K',
+    NNN_REMAINING_MO: fmtMoney(nnnMo, 2),
+    SCHA_SHARES: fmtShares(sh('SCHA')),
+    VUG_SHARES: fmtShares(sh('VUG')),
+    AS_OF: s.asOf,
+    MONTHLY_TOTAL: fmtMoney(s.combinedMo, 2),
+    MONTHLY_AFTER_NNN: fmtMoney(s.combinedMo + nnnMo, 2),
+    MONTHLY_AFTER_BOTH: fmtMoney(s.combinedMo + nnnMo + schdMo, 2),
+    INCOME_TARGET: fmtMoney(dyn.INCOME_target),
+    INCOME_GAP: fmtMoney(Math.max(0, dyn.INCOME_target - s.combinedMo - nnnMo - schdMo)),
     CAPONE_BAL: fmtMoney(s.capOne.balance),
     CAPONE_INC: fmtMoney(s.capOneInc),
   };

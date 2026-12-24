@@ -10,19 +10,10 @@ const s = computeSummary(data);
 const ai = computeAllInIncome(data);
 const A = JSON.parse(fs.readFileSync('./action_items.json','utf8'));
 
-// Dynamic placeholders computed from live holdings (e.g. shares remaining to a target)
-function sharesOf(ticker) { return data.holdings.filter(p=>p.ticker===ticker).reduce((t,p)=>t+p.shares,0); }
-function sharesOfAcct(ticker, acct) { return data.holdings.filter(p=>p.ticker===ticker && p.acct===acct).reduce((t,p)=>t+p.shares,0); }
-const dyn = A._dynamic || {};
-const SCHD_REMAINING = dyn.SCHD_target ? Math.max(0, dyn.SCHD_target - sharesOf('SCHD')) : 0;
-const BCX_REMAINING = dyn.BCX_target ? Math.max(0, dyn.BCX_target - sharesOfAcct('BCX', dyn.BCX_target_acct || 'Lisa IRA')) : 0;
-const THW_REMAINING = dyn.THW_target ? Math.max(0, dyn.THW_target - sharesOf('THW')) : 0;
-function subst(text) {
-  return String(text)
-    .replace('{SCHD_REMAINING}', SCHD_REMAINING.toLocaleString())
-    .replace('{BCX_REMAINING}', BCX_REMAINING.toLocaleString())
-    .replace('{THW_REMAINING}', THW_REMAINING.toLocaleString());
-}
+// Live figures: {TOKEN}s in action_items.json are filled from the dashboard (see liveTokens in lib.js)
+const { liveTokens, fillTokens } = require('./lib.js');
+const live = liveTokens(data);
+function subst(text) { return fillTokens(text, live); }
 
 const NAVY='1F3864', TEAL='0D6B52', GRAY='5A5E6B', LIGHT='F5F5F3', CAT='E8ECF3';
 const border = { style: BorderStyle.SINGLE, size: 1, color: 'CCCCCC' };
