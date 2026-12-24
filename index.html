@@ -5663,14 +5663,35 @@ function setAvg4(i, on) {
   renderDataEditor();
 }
 let PENDING_FLAGS = [];
-function showPaymentFlags(flags, msg) {
+// Special-payment reminder (Dec 2026): paydates.json lists one-time payments (special:true). A flagged payment that
+// matches one gets a "click Keep" label and Accept asks first. Read-only: nothing here changes a dividend value.
+let SPECIAL_PMTS = {};
+function loadSpecialPmts() {
+  return fetch('paydates.json?nc=' + Date.now()).then(r => r.ok ? r.json() : null).then(j => {
+    const d = (j && j.declared) || {};
+    Object.keys(d).forEach(t => { SPECIAL_PMTS[t] = d[t].filter(e => e.special && e.amt > 0); });
+  }).catch(() => {});   // file unavailable: the general reminder still shows
+}
+function specialMatch(f) {
+  const near = (a, b) => Math.abs(a - b) <= 0.01 * b;
+  // the statement may show the special alone, or added to the regular payment
+  return (SPECIAL_PMTS[f.ticker] || []).find(e => near(f.newPmt, e.amt) || near(f.newPmt, e.amt + f.oldPmt)) || null;
+}
+function specialLabel(f) {
+  const tag = (t, c) => `<div style="font-weight:700;color:${c};font-size:0.78rem">${t}</div>`;
+  if (specialMatch(f)) return tag('ONE-TIME SPECIAL \u2014 click Keep', '#B03020');
+  if (f.oldPmt > 0 && f.newPmt >= 1.25 * f.oldPmt) return tag('Much larger than usual \u2014 if it\u2019s a special, click Keep', '#8A5A00');
+  return '';
+}
+async function showPaymentFlags(flags, msg) {
   if (!flags.length) return;
+  await loadSpecialPmts();
   PENDING_FLAGS = PENDING_FLAGS.concat(flags);
   const box = document.createElement('div');
   box.style.cssText = 'margin-top:10px;padding:10px 12px;border:1px solid #E0C080;background:#FFF8E8;border-radius:6px;color:#5A4410;font-size:0.85rem';
   const start = PENDING_FLAGS.length - flags.length;
   box.innerHTML = `<div style="font-weight:600;margin-bottom:4px">\u26A0 ${flags.length} payment change${flags.length!==1?'s':''} \u2014 value left unchanged until you accept</div>
-    <div style="font-size:0.78rem;margin-bottom:6px">If a change was a <b>special or supplemental</b> payment, don't accept it.</div>
+    <div style="font-size:0.9rem;margin:6px 0 8px;padding:7px 10px;background:#FFE9B8;border-left:4px solid #C98A00;border-radius:4px"><b>Special or one-time dividend? Click Keep, not Accept.</b><br>Accept is only for a real change to the regular payment. Accepting a special counts it as if it were paid every time and inflates your monthly income.</div>
     <table style="border-collapse:collapse;width:100%">
       <tr style="text-align:left"><th>Holding</th><th>Payment</th><th>Current annual</th><th>Suggested annual</th><th></th></tr>
       ${flags.map((f,k) => {
@@ -5678,7 +5699,7 @@ function showPaymentFlags(flags, msg) {
         return `<tr id="pflag_${i}"><td>${f.ticker} <span style="color:#998">(${f.acct})</span></td>
           <td>$${f.oldPmt.toFixed(4)} \u2192 $${f.newPmt.toFixed(4)}</td>
           <td>${h.div}</td>
-          <td><b>${f.suggested}</b> <span style="color:#998;font-size:0.75rem">(${f.rule})</span></td>
+          <td><b>${f.suggested}</b> <span style="color:#998;font-size:0.75rem">(${f.rule})</span>${specialLabel(f)}</td>
           <td style="white-space:nowrap"><button onclick="acceptPaymentFlag(${i})" style="padding:2px 10px;cursor:pointer">Accept</button> <button onclick="keepPaymentFlag(${i})" title="Keep the current value and stop asking until this payment amount changes" style="padding:2px 10px;cursor:pointer">Keep</button></td></tr>`;
       }).join('')}
     </table>`;
@@ -5698,6 +5719,7 @@ function setManualDiv(i, v) {
 function acceptPaymentFlag(i) {
   const f = PENDING_FLAGS[i];
   if (!f) return;
+  if (specialMatch(f) && !confirm(f.ticker + ' $' + f.newPmt.toFixed(4) + ' matches a one-time special payment.\n\nAccepting it would inflate your monthly income. Click Cancel, then Keep.\n\nAccept it anyway?')) return;
   DATA.holdings[f.idx].div = f.suggested;
   if (f.hist) DATA.holdings[f.idx].hist = f.hist;   // Avg 4 flag: keep the new payment in the history
   delete DATA.holdings[f.idx].divManual;
