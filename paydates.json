@@ -709,6 +709,18 @@
     }
    }
   ],
+  "SCHZ": [
+   {
+    "ex": "2026-12-18",
+    "pay": "2026-12-24",
+    "amt": 0.0794,
+    "covers": "2027-01",
+    "held": {
+     "Lisa IRA": 350
+    },
+    "note": "Second December payment; there is no January payment"
+   }
+  ],
   "SPDW": [
    {
     "ex": "2026-12-21",
