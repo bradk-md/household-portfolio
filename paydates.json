@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-29",
  "note": "Declared (announced) pay dates. Only add a date once the fund has formally declared it. Dates are YYYY-MM-DD. The calendar pays amt x shares for declared entries, so amt must be the exact declared US$ amount. ref:true = amt is only for reference (an estimate, or not in US$); the dashboard amount is used. special:true = one-time payment: shown as one-time, added on top of the regular payment. held = shares owned at the ex-date by account; after adding dates at each refresh, run docs/cutoff_shares.py to fill it in.",
  "declared": {
   "AGNC": [
@@ -88,6 +88,18 @@
     "ex": "2027-03-12",
     "pay": "2027-03-31",
     "amt": 0.0697
+   }
+  ],
+  "BIZD": [
+   {
+    "ex": "2026-12-29",
+    "pay": "2026-12-31",
+    "amt": 0.3768,
+    "covers": "2027-01",
+    "note": "Q4 payment; replaces the usual early-January date",
+    "held": {
+     "Brad Roth IRA": 1530
+    }
    }
   ],
   "BME": [
@@ -297,9 +309,11 @@
    {
     "ex": "2026-12-28",
     "pay": "2026-12-29",
-    "amt": 5.649,
-    "note": "Date set by Fidelity; amount is its 10/31/2026 estimate",
-    "ref": true
+    "amt": 5.617,
+    "note": "Actual amount, worked out from the cash received in Brad IRA on 12/29/2026",
+    "held": {
+     "Brad IRA (LTC)": 876.219
+    }
    }
   ],
   "GHY": [
