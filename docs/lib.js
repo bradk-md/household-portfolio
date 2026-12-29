@@ -126,6 +126,8 @@ function liveTokens(data) {
     NNN_REMAINING_MO: fmtMoney(nnnMo, 2),
     SCHA_SHARES: fmtShares(sh('SCHA')),
     VUG_SHARES: fmtShares(sh('VUG')),
+    SWVXX_BRAD_IRA: fmtMoney(sh('SWVXX', 'Brad IRA')),
+    SWVXX_LISA_IRA: fmtMoney(sh('SWVXX', 'Lisa IRA')),
     AS_OF: s.asOf,
     MONTHLY_TOTAL: fmtMoney(s.combinedMo, 2),
     MONTHLY_AFTER_NNN: fmtMoney(s.combinedMo + nnnMo, 2),

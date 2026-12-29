@@ -31,7 +31,7 @@
     {
      "status": "🟡 Pending",
      "action": "Brad IRA — build NNN toward {NNN_TARGET}sh ({NNN_HELD}sh held; started Dec 8) — {NNN_REMAINING}sh remaining (~{NNN_REMAINING_COST})",
-     "notes": "Next: direct 401k→Traditional IRA transfer (GPool, P2; no tax, not a conversion) · then trim FDGRX after its year-end distribution (VUG: {VUG_SHARES}sh left) · finishing adds ≈ +{NNN_REMAINING_MO}/mo → ≈ {MONTHLY_AFTER_NNN}/mo (≈ {MONTHLY_AFTER_BOTH} with SCHD) · SWVXX cash stays untouched · no rush",
+     "notes": "Next: direct 401k→Traditional IRA transfer (GPool, P2; no tax, not a conversion) · then trim FDGRX — its year-end distribution was paid Dec 29, so that trim is now open (VUG: {VUG_SHARES}sh left) · finishing adds ≈ +{NNN_REMAINING_MO}/mo → ≈ {MONTHLY_AFTER_NNN}/mo (≈ {MONTHLY_AFTER_BOTH} with SCHD) · SWVXX cash stays untouched · no rush",
      "date": "In steps — no rush"
     },
     {
@@ -42,7 +42,7 @@
     },
     {
      "status": "🟡 Pending",
-     "action": "Rebuild SWVXX cash in Brad IRA (~$3.6K) and Lisa IRA (~$2.5K) from recurring dividends",
+     "action": "Rebuild SWVXX cash from recurring dividends — now {SWVXX_BRAD_IRA} in Brad IRA and {SWVXX_LISA_IRA} in Lisa IRA",
      "notes": "Hold the cash · Lisa IRA dividends first split between SWVXX and SCHD · Brad IRA ≈ $2.0K/mo, Lisa IRA ≈ $1.8K/mo",
      "date": "Next dividend cycles"
     },
